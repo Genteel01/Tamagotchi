@@ -15,10 +15,10 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -27,8 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
-import androidx.wear.compose.material.CompactButton
+import androidx.wear.compose.material.ButtonDefaults
 import androidx.wear.compose.material.MaterialTheme
+import androidx.wear.compose.material.OutlinedCompactButton
 import androidx.wear.compose.material.Text
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.Pet
@@ -74,15 +75,16 @@ fun WearApp(gameEngine: GameEngine) {
                         bottom.linkTo(parent.bottom)
                     }
             )
-            CompactButton(onClick = {
+            OutlinedCompactButton(onClick = {
                 gameEngine.changeFood(1f)
                                             },
                 Modifier.constrainAs(button) {
                     end.linkTo(parent.end, margin = 4.dp)
                     top.linkTo(parent.top)
                     bottom.linkTo(parent.bottom)
-                }) {
-                Image(painter = painterResource(id = R.drawable.baseline_fastfood_24), contentDescription = "Splash Icon")
+                },
+                border = ButtonDefaults.outlinedButtonBorder(borderColor = MaterialTheme.colors.primaryVariant, borderWidth = 1.5.dp)) {
+                Image(painter = painterResource(id = R.drawable.food_icon), contentDescription = "Splash Icon", Modifier.padding(6.dp))
             }
         }
     }
