@@ -13,7 +13,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
@@ -25,9 +24,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
-import androidx.wear.compose.material.Button
+import androidx.wear.compose.material.CompactButton
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.example.tamagotchi.R
@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
 
     private var gameEngine = GameEngine(scope = lifecycleScope)
     override fun onCreate(savedInstanceState: Bundle?) {
+
         installSplashScreen()
         Log.d("Logging", "OnCreate")
         super.onCreate(savedInstanceState)
@@ -57,18 +58,31 @@ fun WearApp(gameEngine: GameEngine) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
     val imageSize = pet.value.petSize + (pet.value.petSize * (pet.value.food / Pet.MAX_FOOD))
     TamagotchiTheme {
-        Box(
+        ConstraintLayout(
             modifier = Modifier
                 .fillMaxSize()
                 .background(MaterialTheme.colors.background),
-            contentAlignment = Alignment.Center
         ) {
-            Image(painter = painterResource(id = R.drawable.maxmlogo), contentDescription = "Splash Icon", Modifier.size(imageSize))
-            Button(onClick = {
+            val (button, character) = createRefs()
+
+            Image(painter = painterResource(id = R.drawable.drawing), contentDescription = "Splash Icon",
+                Modifier
+                    .size(imageSize)
+                    .constrainAs(character) {
+                        start.linkTo(parent.start, margin = 16.dp)
+                        top.linkTo(parent.top)
+                        bottom.linkTo(parent.bottom)
+                    }
+            )
+            CompactButton(onClick = {
                 gameEngine.changeFood(1f)
-                Modifier.size(10.dp).align(Alignment.TopEnd)
-            }) {
-                Image(painter = painterResource(id = R.drawable.maxmlogo), contentDescription = "Splash Icon")
+                                            },
+                Modifier.constrainAs(button) {
+                    end.linkTo(parent.end, margin = 4.dp)
+                    top.linkTo(parent.top)
+                    bottom.linkTo(parent.bottom)
+                }) {
+                Image(painter = painterResource(id = R.drawable.baseline_fastfood_24), contentDescription = "Splash Icon")
             }
         }
     }
