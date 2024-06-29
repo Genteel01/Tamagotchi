@@ -80,57 +80,69 @@ class MainActivity : ComponentActivity() {
 fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
     val imageSize = pet.value.petSize + (pet.value.petSize * (pet.value.food / Pet.MAX_FOOD))
-        ConstraintLayout(
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
-            val (foodButton, statsButton, character) = createRefs()
 
-            Image(painter = painterResource(id = R.drawable.drawing),
-                contentDescription = "Splash Icon",
-                Modifier
-                    .size(imageSize)
-                    .constrainAs(character) {
-                        start.linkTo(parent.start, margin = 16.dp)
-                        top.linkTo(parent.top)
-                        bottom.linkTo(parent.bottom)
-                    }
-            )
-            OutlinedCompactButton(
-                onClick = {
-                    gameEngine.changeFood(1f)
-                },
-                Modifier.constrainAs(foodButton) {
-                    end.linkTo(parent.end, margin = 4.dp)
+    var foodImage = R.drawable.food_icon_100
+    val food = pet.value.food
+    if (food == 0f) {
+        foodImage = R.drawable.food_icon_0
+    } else if (food <= Pet.MAX_FOOD * 0.25) {
+        foodImage = R.drawable.food_icon_25
+    } else if (food <= Pet.MAX_FOOD * 0.5) {
+        foodImage = R.drawable.food_icon_50
+    } else if (food <= Pet.MAX_FOOD * 0.75) {
+        foodImage = R.drawable.food_icon_75
+    }
+    ConstraintLayout(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        val (foodButton, statsButton, character) = createRefs()
+
+        Image(painter = painterResource(id = R.drawable.drawing),
+            contentDescription = "Splash Icon",
+            Modifier
+                .size(imageSize)
+                .constrainAs(character) {
+                    start.linkTo(parent.start, margin = 16.dp)
                     top.linkTo(parent.top)
                     bottom.linkTo(parent.bottom)
-                },
-                border = myOutlinedButtonBorder()
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.food_icon_100),
-                    contentDescription = "Splash Icon",
-                    Modifier.padding(6.dp)
-                )
-            }
-            OutlinedCompactButton(
-                onClick = {
-                    navigateToStats()
-                          },
-                Modifier.constrainAs(statsButton) {
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                    bottom.linkTo(parent.bottom, margin = 4.dp)
-                },
-                border = myOutlinedButtonBorder()
-            ) {
-                Image(
-                    painter = painterResource(id = R.drawable.baseline_query_stats_24),
-                    contentDescription = "Splash Icon",
-                    Modifier.padding(6.dp)
-                )
-            }
+                }
+        )
+        OutlinedCompactButton(
+            onClick = {
+                gameEngine.changeFood(1f)
+            },
+            Modifier.constrainAs(foodButton) {
+                end.linkTo(parent.end, margin = 4.dp)
+                top.linkTo(parent.top)
+                bottom.linkTo(parent.bottom)
+            },
+            border = myOutlinedButtonBorder()
+        ) {
+            Image(
+                painter = painterResource(id = foodImage),
+                contentDescription = "Splash Icon",
+                Modifier.padding(6.dp)
+            )
         }
+        OutlinedCompactButton(
+            onClick = {
+                navigateToStats()
+            },
+            Modifier.constrainAs(statsButton) {
+                start.linkTo(parent.start)
+                end.linkTo(parent.end)
+                bottom.linkTo(parent.bottom, margin = 4.dp)
+            },
+            border = myOutlinedButtonBorder()
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.baseline_query_stats_24),
+                contentDescription = "Splash Icon",
+                Modifier.padding(6.dp)
+            )
+        }
+    }
 }
 
 @Composable
