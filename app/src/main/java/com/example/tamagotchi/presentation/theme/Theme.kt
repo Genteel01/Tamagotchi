@@ -1,6 +1,8 @@
 package com.example.tamagotchi.presentation.theme
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
+import androidx.wear.compose.material.Colors
 import androidx.wear.compose.material.MaterialTheme
 
 @Composable
@@ -12,6 +14,7 @@ fun TamagotchiTheme(
      * See: https://developer.android.com/jetpack/compose/designsystems/custom
      */
     MaterialTheme(
-        content = content
+        content = content,
+        colors = Colors(background = Color(0xFF9CA04C), primaryVariant = Color.Black, onBackground = Color.Black)
     )
 }
