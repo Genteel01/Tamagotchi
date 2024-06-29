@@ -84,7 +84,7 @@ fun WearApp(gameEngine: GameEngine) {
                     bottom.linkTo(parent.bottom)
                 },
                 border = ButtonDefaults.outlinedButtonBorder(borderColor = MaterialTheme.colors.primaryVariant, borderWidth = 1.5.dp)) {
-                Image(painter = painterResource(id = R.drawable.food_icon), contentDescription = "Splash Icon", Modifier.padding(6.dp))
+                Image(painter = painterResource(id = R.drawable.food_icon_100), contentDescription = "Splash Icon", Modifier.padding(6.dp))
             }
         }
     }
