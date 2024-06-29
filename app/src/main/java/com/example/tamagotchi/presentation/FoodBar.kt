@@ -22,10 +22,6 @@ fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier) {
         modifier = modifier,
         label = {
             val images = mutableListOf(R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100)
-            var multiplier = 0.95
-            while(multiplier > 0.75) {
-                multiplier -= 0.05f
-            }
             if(food <= Pet.MAX_FOOD * 0.95) {
                 images[4] = R.drawable.food_icon_75
             }
