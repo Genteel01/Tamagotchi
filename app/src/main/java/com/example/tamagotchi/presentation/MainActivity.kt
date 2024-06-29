@@ -7,52 +7,34 @@
 package com.example.tamagotchi.presentation
 
 import android.os.Bundle
-import android.util.Log
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.calculateTargetValue
-import androidx.compose.animation.rememberSplineBasedDecay
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
-import androidx.wear.compose.material.ButtonDefaults
-import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.OutlinedCompactButton
 import androidx.wear.compose.material.PositionIndicator
-import androidx.wear.compose.material.Text
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.composable
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
+import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
 
 
 class MainActivity : ComponentActivity() {
@@ -123,10 +105,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     top.linkTo(parent.top)
                     bottom.linkTo(parent.bottom)
                 },
-                border = ButtonDefaults.outlinedButtonBorder(
-                    borderColor = MaterialTheme.colors.primaryVariant,
-                    borderWidth = 1.5.dp
-                )
+                border = myOutlinedButtonBorder()
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.food_icon_100),
@@ -143,10 +122,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     end.linkTo(parent.end)
                     bottom.linkTo(parent.bottom, margin = 4.dp)
                 },
-                border = ButtonDefaults.outlinedButtonBorder(
-                    borderColor = MaterialTheme.colors.primaryVariant,
-                    borderWidth = 1.5.dp
-                )
+                border = myOutlinedButtonBorder()
             ) {
                 Image(
                     painter = painterResource(id = R.drawable.baseline_query_stats_24),

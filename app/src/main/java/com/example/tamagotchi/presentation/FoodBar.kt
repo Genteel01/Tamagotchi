@@ -7,10 +7,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.ChipDefaults
-import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.OutlinedCompactChip
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.Pet
+import com.example.tamagotchi.presentation.theme.myOutlinedChipBorder
 
 
 @Composable
@@ -18,10 +18,7 @@ fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier) {
     OutlinedCompactChip(
         onClick = onClick,
         colors = ChipDefaults.outlinedChipColors(),
-        border = ChipDefaults.outlinedChipBorder(
-            borderColor = MaterialTheme.colors.primaryVariant,
-            borderWidth = 1.5.dp
-        ),
+        border = myOutlinedChipBorder(),
         modifier = modifier,
         label = {
             val images = mutableListOf(R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100)
