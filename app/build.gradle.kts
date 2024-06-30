@@ -63,9 +63,11 @@ dependencies {
     implementation(libs.activity)
     implementation(libs.constraintlayout)
     implementation(libs.constraintlayout.compose)
+    implementation(libs.androidx.navigation.compose)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.ui.test.junit4)
     debugImplementation(libs.ui.tooling)
     debugImplementation(libs.ui.test.manifest)
     implementation(libs.kotlinx.coroutines.android)
+    implementation(libs.androidx.compose.navigation)
 }
