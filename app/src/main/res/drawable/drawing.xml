@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="145dp"
+    android:height="105.27645dp"
+    android:viewportWidth="145"
+    android:viewportHeight="105.27645">
+
+  <path
+      android:fillColor="#000000"
+      android:fillAlpha="0"
+      android:strokeColor="#000000"
+      android:strokeWidth="4.03522"
+      android:pathData="M 72.5 12.294056 C 111.426349681 12.294056 142.982391 32.6572160649 142.982391 57.776447 C 142.982391 82.8956779351 111.426349681 103.258838 72.5 103.258838 C 33.5736503191 103.258838 2.017609 82.8956779351 2.017609 57.776447 C 2.017609 32.6572160649 33.5736503191 12.294056 72.5 12.294056 Z" />
+  <path
+      android:fillColor="#000000"
+      android:fillAlpha="0"
+      android:strokeColor="#000000"
+      android:strokeWidth="4.1169"
+      android:pathData="M 40 34.334899 C 47.1474218087 34.334899 52.941552 40.1290291913 52.941552 47.276451 C 52.941552 54.4238728087 47.1474218087 60.218003 40 60.218003 C 32.8525781913 60.218003 27.058448 54.4238728087 27.058448 47.276451 C 27.058448 40.1290291913 32.8525781913 34.334899 40 34.334899 Z" />
+  <path
+      android:fillColor="#000000"
+      android:fillAlpha="0"
+      android:strokeColor="#000000"
+      android:strokeWidth="4.1169"
+      android:pathData="M 105 34.334903 C 112.147421809 34.334903 117.941552 40.1290331913 117.941552 47.276455 C 117.941552 54.4238768087 112.147421809 60.218007 105 60.218007 C 97.8525781913 60.218007 92.058448 54.4238768087 92.058448 47.276455 C 92.058448 40.1290331913 97.8525781913 34.334903 105 34.334903 Z" />
+  <path
+      android:fillColor="#000000"
+      android:fillAlpha="0"
+      android:strokeColor="#000000"
+      android:strokeWidth="3.97947"
+      android:pathData="M 20.296822,27.470026 11.098883,4.8081181 33.969434,18.657063" />
+  <path
+      android:fillColor="#000000"
+      android:fillAlpha="0"
+      android:strokeColor="#000000"
+      android:strokeWidth="3.97955"
+      android:pathData="M 124.70331,27.471535 133.90127,4.8087489 111.03068,18.65823" />
+</vector>
