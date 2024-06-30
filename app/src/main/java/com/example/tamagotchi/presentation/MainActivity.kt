@@ -13,8 +13,10 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -32,6 +34,7 @@ import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.composable
 import com.example.tamagotchi.R
+import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
@@ -81,6 +84,10 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
     val imageSize = pet.value.petSize + (pet.value.petSize * (pet.value.food / Pet.MAX_FOOD))
 
+    val gameState = gameEngine.gameState.collectAsState(initial = GameState())
+    val feedImage = gameState.value.foodIcon
+    val isFeeding = gameState.value.isFeeding
+
     var foodImage = R.drawable.food_icon_100
     val food = pet.value.food
     if (food == 0f) {
@@ -96,7 +103,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
     ) {
-        val (foodButton, statsButton, character) = createRefs()
+        val (foodButton, statsButton, character, foodIcon) = createRefs()
 
         Image(painter = painterResource(id = R.drawable.drawing),
             contentDescription = "Splash Icon",
@@ -110,9 +117,10 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         )
         OutlinedCompactButton(
             onClick = {
-                gameEngine.changeFood(1f)
+                gameEngine.feedPet()
             },
-            Modifier.constrainAs(foodButton) {
+            enabled = !isFeeding,
+            modifier = Modifier.constrainAs(foodButton) {
                 end.linkTo(parent.end, margin = 4.dp)
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
@@ -142,6 +150,20 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                 Modifier.padding(6.dp)
             )
         }
+        if(isFeeding) {
+            Image(painter = painterResource(id = feedImage),
+                contentDescription = "Splash Icon",
+                Modifier
+                    .constrainAs(foodIcon) {
+                        start.linkTo(parent.start)
+                        end.linkTo(parent.end)
+                        top.linkTo(parent.top)
+                        bottom.linkTo(parent.bottom)
+                    }
+                    .width(32.dp)
+                    .height(32.dp)
+            )
+        }
     }
 }
 
@@ -149,18 +171,22 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
 fun StatsScreen(gameEngine: GameEngine) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
     val listState = rememberScalingLazyListState()
+
+    val gameState = gameEngine.gameState.collectAsState(initial = GameState())
+    val isFeeding = gameState.value.isFeeding
     PositionIndicator(scalingLazyListState = listState)
     ScalingLazyColumn(
         modifier = Modifier
             .fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
-        state = listState
+        state = listState,
+
     ) {
         item {
             FoodBar(onClick = {
-                gameEngine.changeFood(1f)
-            }, food = pet.value.food)
+                gameEngine.feedPet()
+            }, food = pet.value.food, enabled = !isFeeding)
         }
     }
 }

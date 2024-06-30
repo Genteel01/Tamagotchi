@@ -14,12 +14,13 @@ import com.example.tamagotchi.presentation.theme.myOutlinedChipBorder
 
 
 @Composable
-fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier) {
+fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier, enabled: Boolean) {
     OutlinedCompactChip(
         onClick = onClick,
         colors = ChipDefaults.outlinedChipColors(),
         border = myOutlinedChipBorder(),
         modifier = modifier,
+        enabled = enabled,
         label = {
             val images = mutableListOf(R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100)
             if(food <= Pet.MAX_FOOD * 0.95) {
