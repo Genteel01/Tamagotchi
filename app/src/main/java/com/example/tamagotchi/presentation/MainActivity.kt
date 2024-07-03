@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -28,6 +29,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
+import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.OutlinedCompactButton
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
@@ -38,6 +40,7 @@ import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
+import com.example.tamagotchi.presentation.theme.myOutlinedButtonColours
 
 
 class MainActivity : ComponentActivity() {
@@ -82,11 +85,17 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
-    val imageSize = pet.value.petSize + (pet.value.petSize * (pet.value.food / Pet.MAX_FOOD))
+    val imageSize = pet.value.petSize
+
 
     val gameState = gameEngine.gameState.collectAsState(initial = GameState())
     val feedImage = gameState.value.foodIcon
     val isFeeding = gameState.value.isFeeding
+    val petNeedIcon = gameState.value.needIcon
+    var foodButtonTint = MaterialTheme.colors.primary
+    if(isFeeding) {
+        foodButtonTint = MaterialTheme.colors.primaryVariant
+    }
 
     var foodImage = R.drawable.food_icon_100
     val food = pet.value.food
@@ -99,20 +108,23 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
     } else if (food <= Pet.MAX_FOOD * 0.75) {
         foodImage = R.drawable.food_icon_75
     }
+
     ConstraintLayout(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        val (foodButton, statsButton, character, foodIcon) = createRefs()
+        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon) = createRefs()
 
         Image(painter = painterResource(id = R.drawable.drawing),
             contentDescription = "Splash Icon",
-            Modifier
+            colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+            modifier = Modifier
                 .size(imageSize)
                 .constrainAs(character) {
-                    start.linkTo(parent.start, margin = 16.dp)
+                    start.linkTo(parent.start)
                     top.linkTo(parent.top)
                     bottom.linkTo(parent.bottom)
+                    end.linkTo(parent.end)
                 }
         )
         OutlinedCompactButton(
@@ -120,6 +132,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                 gameEngine.feedPet()
             },
             enabled = !isFeeding,
+            colors = myOutlinedButtonColours(),
             modifier = Modifier.constrainAs(foodButton) {
                 end.linkTo(parent.end, margin = 4.dp)
                 top.linkTo(parent.top)
@@ -129,8 +142,9 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         ) {
             Image(
                 painter = painterResource(id = foodImage),
+                colorFilter = ColorFilter.tint(foodButtonTint),
                 contentDescription = "Splash Icon",
-                Modifier.padding(6.dp)
+                modifier = Modifier.padding(6.dp)
             )
         }
         OutlinedCompactButton(
@@ -146,14 +160,16 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         ) {
             Image(
                 painter = painterResource(id = R.drawable.baseline_query_stats_24),
+                colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 contentDescription = "Splash Icon",
-                Modifier.padding(6.dp)
+                modifier = Modifier.padding(6.dp)
             )
         }
         if(isFeeding) {
             Image(painter = painterResource(id = feedImage),
                 contentDescription = "Splash Icon",
-                Modifier
+                colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                modifier = Modifier
                     .constrainAs(foodIcon) {
                         start.linkTo(parent.start)
                         end.linkTo(parent.end)
@@ -162,6 +178,33 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     }
                     .width(32.dp)
                     .height(32.dp)
+            )
+        }
+        if(petNeedIcon != null) {
+            Image(painter = painterResource(id = R.drawable.speech_bubble),
+                contentDescription = "Splash Icon",
+                colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                modifier = Modifier
+                    .constrainAs(speechIcon) {
+                        end.linkTo(character.start, margin = 8.dp)
+                        bottom.linkTo(character.bottom, margin = pet.value.petSize * 0.6f)
+                        top.linkTo(character.top)
+                    }
+                    .width(48.dp)
+                    .height(48.dp)
+            )
+            Image(painter = painterResource(id = R.drawable.food_icon_100),
+                contentDescription = "Splash Icon",
+                colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                modifier = Modifier
+                    .constrainAs(needIcon) {
+                        start.linkTo(speechIcon.start)
+                        end.linkTo(speechIcon.end)
+                        bottom.linkTo(speechIcon.bottom, margin = 9.6.dp)
+                        top.linkTo(speechIcon.top)
+                    }
+                    .width(30.dp)
+                    .height(30.dp)
             )
         }
     }
@@ -174,6 +217,7 @@ fun StatsScreen(gameEngine: GameEngine) {
 
     val gameState = gameEngine.gameState.collectAsState(initial = GameState())
     val isFeeding = gameState.value.isFeeding
+
     PositionIndicator(scalingLazyListState = listState)
     ScalingLazyColumn(
         modifier = Modifier

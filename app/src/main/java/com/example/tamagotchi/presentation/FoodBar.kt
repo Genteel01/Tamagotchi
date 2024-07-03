@@ -4,9 +4,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.ChipDefaults
+import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.OutlinedCompactChip
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.Pet
@@ -22,6 +24,10 @@ fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier, ena
         modifier = modifier,
         enabled = enabled,
         label = {
+            var foodImageTint = MaterialTheme.colors.primary
+            if(!enabled) {
+                foodImageTint = MaterialTheme.colors.primaryVariant
+            }
             val images = mutableListOf(R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100)
             if(food <= Pet.MAX_FOOD * 0.95) {
                 images[4] = R.drawable.food_icon_75
@@ -83,11 +89,11 @@ fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier, ena
             if(food <= Pet.MAX_FOOD * 0) {
                 images[0] = R.drawable.food_icon_0
             }
-            Image(painter = painterResource(id = images[0]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp))
-            Image(painter = painterResource(id = images[1]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp))
-            Image(painter = painterResource(id = images[2]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp))
-            Image(painter = painterResource(id = images[3]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp))
-            Image(painter = painterResource(id = images[4]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp))
+            Image(painter = painterResource(id = images[0]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(foodImageTint),)
+            Image(painter = painterResource(id = images[1]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(foodImageTint),)
+            Image(painter = painterResource(id = images[2]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(foodImageTint),)
+            Image(painter = painterResource(id = images[3]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(foodImageTint),)
+            Image(painter = painterResource(id = images[4]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(foodImageTint),)
         }
     )
 }

@@ -8,6 +8,7 @@ class Pet(size: Dp) {
 
     companion object {
         const val MAX_FOOD : Float = 10F
+        const val FOOD_THRESHOLD : Float = MAX_FOOD * 0.25f
     }
 
     fun copy(newFood: Float = food, newSize: Dp = petSize):Pet {

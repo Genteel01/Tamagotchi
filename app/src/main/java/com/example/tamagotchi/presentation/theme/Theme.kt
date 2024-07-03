@@ -4,24 +4,36 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.ButtonBorder
+import androidx.wear.compose.material.ButtonColors
 import androidx.wear.compose.material.ButtonDefaults
 import androidx.wear.compose.material.ChipBorder
 import androidx.wear.compose.material.ChipDefaults
 import androidx.wear.compose.material.Colors
+import androidx.wear.compose.material.ContentAlpha
 import androidx.wear.compose.material.MaterialTheme
 
 @Composable
 fun myOutlinedButtonBorder(): ButtonBorder {
     return ButtonDefaults.outlinedButtonBorder(
-        borderColor = MaterialTheme.colors.primaryVariant,
+        borderColor = MaterialTheme.colors.primary,
+        disabledBorderColor = MaterialTheme.colors.primaryVariant,
         borderWidth = 1.5.dp
+    )
+}
+
+@Composable
+fun myOutlinedButtonColours(): ButtonColors {
+    return ButtonDefaults.buttonColors(
+        backgroundColor = Color.Transparent,
+        disabledBackgroundColor = Color.Transparent,
     )
 }
 
 @Composable
 fun myOutlinedChipBorder() : ChipBorder {
     return ChipDefaults.outlinedChipBorder(
-        borderColor = MaterialTheme.colors.primaryVariant,
+        borderColor = MaterialTheme.colors.primary,
+        disabledBorderColor = MaterialTheme.colors.primaryVariant,
         borderWidth = 1.5.dp
     )
 }
@@ -35,6 +47,6 @@ fun TamagotchiTheme(
      */
     MaterialTheme(
         content = content,
-        colors = Colors(background = Color(0xFF9CA04C), primaryVariant = Color.Black, onBackground = Color.Black)
+        colors = Colors(background = Color(0xFF9CA04C), primary = Color.Black, primaryVariant = Color.Black.copy(alpha = ContentAlpha. disabled), onBackground = Color.Black, )
     )
 }
