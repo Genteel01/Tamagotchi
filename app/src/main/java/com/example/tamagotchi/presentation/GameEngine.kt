@@ -45,7 +45,6 @@ class GameEngine(
     private fun removeNeed(need: Int) {
         val removedSomething = currentNeeds.remove(need)
         if(removedSomething) {
-            currentNeeds.sortDescending()
             handleNewNeedIcon()
         }
     }
