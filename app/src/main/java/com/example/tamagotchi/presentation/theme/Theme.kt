@@ -42,11 +42,19 @@ fun TamagotchiTheme(
     content: @Composable () -> Unit
 ) {
     /**
+     * Pip boy color palette: https://www.color-hex.com/color-palette/1017284
+     * 00EE00
+     * 008E00
+     * 005F00
+     * 002F00
+     * 000000
+     */
+    /**
      * Empty theme to customize for your app.
      * See: https://developer.android.com/jetpack/compose/designsystems/custom
      */
     MaterialTheme(
         content = content,
-        colors = Colors(background = Color(0xFF9CA04C), primary = Color.Black, primaryVariant = Color.Black.copy(alpha = ContentAlpha. disabled), onBackground = Color.Black, )
+        colors = Colors(background = Color.Black, primary = Color(0xFF00EE00), primaryVariant = Color(0xFF008E00).copy(alpha = ContentAlpha. disabled), onBackground = Color.Black, )
     )
 }

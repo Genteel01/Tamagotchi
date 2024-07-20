@@ -115,7 +115,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
     ) {
         val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon) = createRefs()
 
-        Image(painter = painterResource(id = R.drawable.drawing),
+        Image(painter = painterResource(id = R.drawable.fox),
             contentDescription = "Splash Icon",
             colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
             modifier = Modifier
