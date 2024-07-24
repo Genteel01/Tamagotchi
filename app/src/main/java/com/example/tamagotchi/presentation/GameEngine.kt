@@ -5,6 +5,7 @@ import androidx.collection.mutableIntListOf
 import androidx.compose.ui.unit.dp
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
+import com.example.tamagotchi.data.Needs
 import com.example.tamagotchi.data.Pet
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
@@ -32,9 +33,9 @@ class GameEngine(
 
     val gameState: Flow<GameState> = mutableGameState
 
-    private var currentNeeds: MutableIntList = mutableIntListOf()
+    private var currentNeeds: MutableList<Needs> = mutableListOf()
 
-    private fun addNeed(need: Int) {
+    private fun addNeed(need: Needs) {
         if(!currentNeeds.contains(need)) {
             currentNeeds.add(need)
             currentNeeds.sortDescending()
@@ -42,7 +43,7 @@ class GameEngine(
         }
     }
 
-    private fun removeNeed(need: Int) {
+    private fun removeNeed(need: Needs) {
         val removedSomething = currentNeeds.remove(need)
         if(removedSomething) {
             handleNewNeedIcon()
@@ -52,7 +53,7 @@ class GameEngine(
     private fun handleNewNeedIcon() {
         var needIcon: Int? = null
         if(currentNeeds.isNotEmpty()) {
-            needIcon = GameState.NEED_ICON_MAP[currentNeeds[0]]
+            needIcon = GameState.NEED_ICON_LIST[currentNeeds[0].ordinal]
         }
         mutableGameState.update {
             it.copy(
@@ -68,10 +69,10 @@ class GameEngine(
                 mutex.withLock {
                     val needsFood = changeFood(-0.5f)
                     if(needsFood) {
-                        addNeed(GameState.FOOD_NEED)
+                        addNeed(Needs.FOOD)
                     }
                     else {
-                        removeNeed(GameState.FOOD_NEED)
+                        removeNeed(Needs.FOOD)
                     }
                 }
             }
@@ -138,10 +139,10 @@ class GameEngine(
             delay(500)
             mutex.withLock {
                 if(needsFood) {
-                    addNeed(GameState.FOOD_NEED)
+                    addNeed(Needs.FOOD)
                 }
                 else {
-                    removeNeed(GameState.FOOD_NEED)
+                    removeNeed(Needs.FOOD)
                 }
                 changeFeeding(false, R.drawable.food_icon_100)
             }

@@ -1,5 +1,7 @@
 package com.example.tamagotchi.data
 
+import androidx.collection.IntList
+import androidx.collection.intListOf
 import com.example.tamagotchi.R
 
 class GameState() {
@@ -16,8 +18,10 @@ class GameState() {
     }
 
     companion object {
-        const val FOOD_NEED : Int = 1
-
-        val NEED_ICON_MAP : Map<Int, Int> = mapOf(FOOD_NEED to R.drawable.food_icon_100)
+        val NEED_ICON_LIST : IntList = intListOf(R.drawable.food_icon_100)
     }
+}
+
+enum class Needs {
+    FOOD
 }
