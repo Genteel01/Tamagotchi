@@ -32,12 +32,14 @@ import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.OutlinedCompactButton
 import androidx.wear.compose.material.PositionIndicator
+import androidx.wear.compose.material.Text
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.composable
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.data.Pet
+import com.example.tamagotchi.data.Status
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonColours
@@ -87,12 +89,21 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
     val imageSize = pet.value.petSize
 
+    val status = pet.value.status
+    val isFeeding = status == Status.FEEDING
+    val isIdle = status == Status.IDLE || status == Status.SLEEPING
+    val isSleeping = status == Status.SLEEPING
 
     val gameState = gameEngine.gameState.collectAsState(initial = GameState())
     val feedImage = gameState.value.foodIcon
-    val isFeeding = gameState.value.isFeeding
     val petNeedIcon = gameState.value.needIcon
     var foodButtonTint = MaterialTheme.colors.primary
+
+    val petIcon = if(isSleeping) {
+        R.drawable.sleeping_fox
+    } else {
+        R.drawable.fox
+    }
     if(isFeeding) {
         foodButtonTint = MaterialTheme.colors.primaryVariant
     }
@@ -113,9 +124,9 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
     ) {
-        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon) = createRefs()
+        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon, sleepText) = createRefs()
 
-        Image(painter = painterResource(id = R.drawable.fox),
+        Image(painter = painterResource(id = petIcon),
             contentDescription = "Splash Icon",
             colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
             modifier = Modifier
@@ -127,11 +138,26 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     end.linkTo(parent.end)
                 }
         )
+        if(isSleeping) {
+            Text(text = " Z\n" +
+                    "  Z\n" +
+                    "Z",
+                color = MaterialTheme.colors.primary,
+                modifier = Modifier
+                    .constrainAs(sleepText) {
+                        start.linkTo(character.end, margin = 8.dp)
+                        bottom.linkTo(character.bottom, margin = pet.value.petSize * 0.6f)
+                        top.linkTo(character.top)
+                    }
+                    .width(48.dp)
+                    )
+        }
+
         OutlinedCompactButton(
             onClick = {
                 gameEngine.feedPet()
             },
-            enabled = !isFeeding,
+            enabled = isIdle,
             colors = myOutlinedButtonColours(),
             modifier = Modifier.constrainAs(foodButton) {
                 end.linkTo(parent.end, margin = 4.dp)
@@ -215,8 +241,8 @@ fun StatsScreen(gameEngine: GameEngine) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
     val listState = rememberScalingLazyListState()
 
-    val gameState = gameEngine.gameState.collectAsState(initial = GameState())
-    val isFeeding = gameState.value.isFeeding
+    val status = pet.value.status
+    val isIdle = status == Status.IDLE || status == Status.SLEEPING
 
     PositionIndicator(scalingLazyListState = listState)
     ScalingLazyColumn(
@@ -230,7 +256,7 @@ fun StatsScreen(gameEngine: GameEngine) {
         item {
             FoodBar(onClick = {
                 gameEngine.feedPet()
-            }, food = pet.value.food, enabled = !isFeeding)
+            }, food = pet.value.food, enabled = isIdle)
         }
     }
 }
