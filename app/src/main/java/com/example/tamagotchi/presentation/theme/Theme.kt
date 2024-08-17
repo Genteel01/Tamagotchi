@@ -55,6 +55,6 @@ fun TamagotchiTheme(
      */
     MaterialTheme(
         content = content,
-        colors = Colors(background = Color.Black, primary = Color(0xFF00EE00), primaryVariant = Color(0xFF008E00).copy(alpha = ContentAlpha. disabled), onBackground = Color.Black, )
+        colors = Colors(background = Color.Black, primary = Color(0xFF90F757), primaryVariant = Color(0xFF90F757).copy(alpha = ContentAlpha. disabled), onBackground = Color.Black, )
     )
 }

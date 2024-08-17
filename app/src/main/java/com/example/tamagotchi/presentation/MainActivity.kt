@@ -124,7 +124,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
     ) {
-        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon, sleepText) = createRefs()
+        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon, sleepText, overlay) = createRefs()
 
         Image(painter = painterResource(id = petIcon),
             contentDescription = "Splash Icon",
@@ -233,6 +233,12 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     .height(30.dp)
             )
         }
+        Overlay(modifier = Modifier.fillMaxSize().constrainAs(overlay) {
+            start.linkTo(parent.start)
+            top.linkTo(parent.top)
+            end.linkTo(parent.end)
+            bottom.linkTo(parent.bottom)
+        })
     }
 }
 
