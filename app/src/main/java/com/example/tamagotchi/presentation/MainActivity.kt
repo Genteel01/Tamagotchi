@@ -12,6 +12,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,6 +23,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
@@ -89,8 +91,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
-    val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
-    val imageSize = pet.value.petSize
+
+    val radius =
+        LocalConfiguration.current.screenWidthDp.coerceAtMost(LocalConfiguration.current.screenHeightDp)
+    val pet = gameEngine.pet.collectAsState(initial = Pet(size = 0.3f))
+    val imageSize = (pet.value.petSize * radius).dp
 
     val status = pet.value.status
     val isFeeding = status == Status.FEEDING
@@ -149,10 +154,10 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                 modifier = Modifier
                     .constrainAs(sleepText) {
                         start.linkTo(character.end, margin = 8.dp)
-                        bottom.linkTo(character.bottom, margin = pet.value.petSize * 0.6f)
+                        bottom.linkTo(character.bottom, margin = imageSize * 0.6f)
                         top.linkTo(character.top)
                     }
-                    .width(48.dp)
+                    .width((radius * 0.3f).dp)
                     )
         }
 
@@ -205,8 +210,8 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                         top.linkTo(parent.top)
                         bottom.linkTo(parent.bottom)
                     }
-                    .width(32.dp)
-                    .height(32.dp)
+                    .width((radius * 0.25f).dp)
+                    .height((radius * 0.25f).dp)
             )
         }
         if(petNeedIcon != null) {
@@ -216,11 +221,11 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                 modifier = Modifier
                     .constrainAs(speechIcon) {
                         end.linkTo(character.start, margin = 8.dp)
-                        bottom.linkTo(character.bottom, margin = pet.value.petSize * 0.6f)
+                        bottom.linkTo(character.bottom, margin = imageSize * 0.6f)
                         top.linkTo(character.top)
                     }
-                    .width(48.dp)
-                    .height(48.dp)
+                    .width((radius * 0.25f).dp)
+                    .height((radius * 0.25f).dp)
             )
             Image(painter = painterResource(id = R.drawable.food_icon_100),
                 contentDescription = "Splash Icon",
@@ -229,11 +234,11 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     .constrainAs(needIcon) {
                         start.linkTo(speechIcon.start)
                         end.linkTo(speechIcon.end)
-                        bottom.linkTo(speechIcon.bottom, margin = 9.6.dp)
+                        bottom.linkTo(speechIcon.bottom, margin = (radius * 0.04f).dp)
                         top.linkTo(speechIcon.top)
                     }
-                    .width(30.dp)
-                    .height(30.dp)
+                    .width((radius * 0.14f).dp)
+                    .height((radius * 0.14f).dp)
             )
         }
     }
@@ -241,7 +246,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
 
 @Composable
 fun StatsScreen(gameEngine: GameEngine) {
-    val pet = gameEngine.pet.collectAsState(initial = Pet(size = 40.dp))
+    val pet = gameEngine.pet.collectAsState(initial = Pet(size = 0.3f))
     val listState = rememberScalingLazyListState()
 
     val status = pet.value.status

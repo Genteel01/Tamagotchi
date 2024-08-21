@@ -22,7 +22,7 @@ class GameEngine(
     private val mutex = Mutex()
     private val mutablePet = MutableStateFlow(
         Pet(
-            size = 80.dp
+            size = 0.28f
         )
     )
     val pet: Flow<Pet> = mutablePet

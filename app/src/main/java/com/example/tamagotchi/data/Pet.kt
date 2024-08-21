@@ -1,11 +1,10 @@
 package com.example.tamagotchi.data
 
-import androidx.compose.ui.unit.Dp
 import java.time.LocalTime
 
-class Pet(size: Dp) {
+class Pet(size: Float) {
     var food : Float = MAX_FOOD
-    var petSize : Dp = size
+    var petSize : Float = size
     var status : Status = Status.IDLE
 
     companion object {
@@ -18,7 +17,7 @@ class Pet(size: Dp) {
         val SLEEP_END_TIME: LocalTime = LocalTime.of(6, 0)
     }
 
-    fun copy(newFood: Float = food, newSize: Dp = petSize, newStatus: Status = status):Pet {
+    fun copy(newFood: Float = food, newSize: Float = petSize, newStatus: Status = status):Pet {
         val newPet = Pet(
             size = newSize
         )
