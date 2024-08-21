@@ -56,7 +56,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             TamagotchiTheme {
-                SetupNavigation()
+                Box(Modifier.fillMaxSize()) {
+                    SetupNavigation()
+                    Overlay(modifier = Modifier.fillMaxSize().align(Alignment.Center))
+                }
             }
         }
 
@@ -233,12 +236,6 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
                     .height(30.dp)
             )
         }
-        Overlay(modifier = Modifier.fillMaxSize().constrainAs(overlay) {
-            start.linkTo(parent.start)
-            top.linkTo(parent.top)
-            end.linkTo(parent.end)
-            bottom.linkTo(parent.bottom)
-        })
     }
 }
 
