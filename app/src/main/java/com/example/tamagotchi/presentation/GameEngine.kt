@@ -17,7 +17,7 @@ import kotlinx.coroutines.sync.withLock
 import java.time.LocalTime
 
 class GameEngine(
-    private val scope: CoroutineScope
+    val scope: CoroutineScope
 ) {
     private val mutex = Mutex()
     private val mutablePet = MutableStateFlow(

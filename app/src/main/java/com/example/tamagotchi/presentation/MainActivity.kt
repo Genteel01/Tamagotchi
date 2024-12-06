@@ -40,6 +40,7 @@ import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.composable
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
+import com.example.tamagotchi.data.NoughtsAndCrossesController
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.data.Status
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
@@ -78,10 +79,16 @@ class MainActivity : ComponentActivity() {
             composable("game_screen") {
                 WearApp(gameEngine, navigateToStats = {
                     navController.navigate("stats_screen")
+                },
+                navigateToPlay = {
+                    navController.navigate("noughts_and_crosses_screen")
                 })
             }
             composable("stats_screen") {
                 StatsScreen(gameEngine)
+            }
+            composable("noughts_and_crosses_screen") {
+                NoughtsAndCrossesScreen(NoughtsAndCrossesController(gameEngine))
             }
 
         }
@@ -90,7 +97,7 @@ class MainActivity : ComponentActivity() {
 
 
 @Composable
-fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
+fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay: () -> Unit) {
 
     val radius =
         LocalConfiguration.current.screenWidthDp.coerceAtMost(LocalConfiguration.current.screenHeightDp)
@@ -132,7 +139,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
     ) {
-        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon, sleepText, overlay) = createRefs()
+        val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon, sleepText, playButton) = createRefs()
 
         Image(painter = painterResource(id = petIcon),
             contentDescription = "Splash Icon",
@@ -194,6 +201,23 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit) {
         ) {
             Image(
                 painter = painterResource(id = R.drawable.baseline_query_stats_24),
+                colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                contentDescription = "Splash Icon",
+                modifier = Modifier.padding(6.dp)
+            )
+        }
+        OutlinedCompactButton(
+            onClick = {
+                navigateToPlay()
+            },
+            Modifier.constrainAs(playButton) {
+                start.linkTo(statsButton.end)
+                bottom.linkTo(statsButton.bottom, margin = 12.dp)
+            },
+            border = myOutlinedButtonBorder()
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.baseline_play_arrow_24),
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 contentDescription = "Splash Icon",
                 modifier = Modifier.padding(6.dp)
