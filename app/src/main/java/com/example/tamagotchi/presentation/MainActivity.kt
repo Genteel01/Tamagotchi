@@ -127,11 +127,11 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
     val food = pet.value.food
     if (food == 0f) {
         foodImage = R.drawable.food_icon_0
-    } else if (food <= Pet.MAX_FOOD * 0.25) {
+    } else if (food <= Pet.MAX_STATS * 0.25) {
         foodImage = R.drawable.food_icon_25
-    } else if (food <= Pet.MAX_FOOD * 0.5) {
+    } else if (food <= Pet.MAX_STATS * 0.5) {
         foodImage = R.drawable.food_icon_50
-    } else if (food <= Pet.MAX_FOOD * 0.75) {
+    } else if (food <= Pet.MAX_STATS * 0.75) {
         foodImage = R.drawable.food_icon_75
     }
 

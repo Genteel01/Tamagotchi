@@ -110,8 +110,8 @@ class GameEngine(
         if(newFood < 0F) {
             newFood = 0F
         }
-        if(newFood > Pet.MAX_FOOD) {
-            newFood = Pet.MAX_FOOD
+        if(newFood > Pet.MAX_STATS) {
+            newFood = Pet.MAX_STATS
         }
         return newFood
     }

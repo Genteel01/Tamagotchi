@@ -29,64 +29,64 @@ fun FoodBar(onClick : ()-> Unit, food: Float, modifier: Modifier = Modifier, ena
                 foodImageTint = MaterialTheme.colors.primaryVariant
             }
             val images = mutableListOf(R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100, R.drawable.food_icon_100)
-            if(food <= Pet.MAX_FOOD * 0.95) {
+            if(food <= Pet.MAX_STATS * 0.95) {
                 images[4] = R.drawable.food_icon_75
             }
-            if(food <= Pet.MAX_FOOD * 0.9) {
+            if(food <= Pet.MAX_STATS * 0.9) {
                 images[4] = R.drawable.food_icon_50
             }
-            if(food <= Pet.MAX_FOOD * 0.85) {
+            if(food <= Pet.MAX_STATS * 0.85) {
                 images[4] = R.drawable.food_icon_25
             }
-            if(food <= Pet.MAX_FOOD * 0.8) {
+            if(food <= Pet.MAX_STATS * 0.8) {
                 images[4] = R.drawable.food_icon_0
             }
-            if(food <= Pet.MAX_FOOD * 0.75) {
+            if(food <= Pet.MAX_STATS * 0.75) {
                 images[3] = R.drawable.food_icon_75
             }
-            if(food <= Pet.MAX_FOOD * 0.7) {
+            if(food <= Pet.MAX_STATS * 0.7) {
                 images[3] = R.drawable.food_icon_50
             }
-            if(food <= Pet.MAX_FOOD * 0.65) {
+            if(food <= Pet.MAX_STATS * 0.65) {
                 images[3] = R.drawable.food_icon_25
             }
-            if(food <= Pet.MAX_FOOD * 0.6) {
+            if(food <= Pet.MAX_STATS * 0.6) {
                 images[3] = R.drawable.food_icon_0
             }
-            if(food <= Pet.MAX_FOOD * 0.55) {
+            if(food <= Pet.MAX_STATS * 0.55) {
                 images[2] = R.drawable.food_icon_75
             }
-            if(food <= Pet.MAX_FOOD * 0.5) {
+            if(food <= Pet.MAX_STATS * 0.5) {
                 images[2] = R.drawable.food_icon_50
             }
-            if(food <= Pet.MAX_FOOD * 0.45) {
+            if(food <= Pet.MAX_STATS * 0.45) {
                 images[2] = R.drawable.food_icon_25
             }
-            if(food <= Pet.MAX_FOOD * 0.4) {
+            if(food <= Pet.MAX_STATS * 0.4) {
                 images[2] = R.drawable.food_icon_0
             }
-            if(food <= Pet.MAX_FOOD * 0.35) {
+            if(food <= Pet.MAX_STATS * 0.35) {
                 images[1] = R.drawable.food_icon_75
             }
-            if(food <= Pet.MAX_FOOD * 0.3) {
+            if(food <= Pet.MAX_STATS * 0.3) {
                 images[1] = R.drawable.food_icon_50
             }
-            if(food <= Pet.MAX_FOOD * 0.25) {
+            if(food <= Pet.MAX_STATS * 0.25) {
                 images[1] = R.drawable.food_icon_25
             }
-            if(food <= Pet.MAX_FOOD * 0.2) {
+            if(food <= Pet.MAX_STATS * 0.2) {
                 images[1] = R.drawable.food_icon_0
             }
-            if(food <= Pet.MAX_FOOD * 0.15) {
+            if(food <= Pet.MAX_STATS * 0.15) {
                 images[0] = R.drawable.food_icon_75
             }
-            if(food <= Pet.MAX_FOOD * 0.1) {
+            if(food <= Pet.MAX_STATS * 0.1) {
                 images[0] = R.drawable.food_icon_50
             }
-            if(food <= Pet.MAX_FOOD * 0.05) {
+            if(food <= Pet.MAX_STATS * 0.05) {
                 images[0] = R.drawable.food_icon_25
             }
-            if(food <= Pet.MAX_FOOD * 0) {
+            if(food <= Pet.MAX_STATS * 0) {
                 images[0] = R.drawable.food_icon_0
             }
             Image(painter = painterResource(id = images[0]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(foodImageTint),)

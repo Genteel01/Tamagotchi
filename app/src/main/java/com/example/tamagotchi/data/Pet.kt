@@ -3,13 +3,13 @@ package com.example.tamagotchi.data
 import java.time.LocalTime
 
 class Pet(size: Float) {
-    var food : Float = MAX_FOOD
+    var food : Float = MAX_STATS
     var petSize : Float = size
     var status : Status = Status.IDLE
 
     companion object {
-        const val MAX_FOOD : Float = 10F
-        const val FOOD_THRESHOLD : Float = MAX_FOOD * 0.25f
+        const val MAX_STATS : Float = 10F
+        const val FOOD_THRESHOLD : Float = MAX_STATS * 0.25f
         const val FOOD_CHANGE_PER_TICK = -0.5f
         const val SLEEP_FOOD_DIFFERENCE = 0.5f
 
