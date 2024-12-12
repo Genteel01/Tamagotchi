@@ -44,11 +44,11 @@ fun StatsBar(onClick : ()-> Unit, stat: Float, modifier: Modifier = Modifier, en
             }
 
 
-            Image(painter = painterResource(id = images[0]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
-            Image(painter = painterResource(id = images[1]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
-            Image(painter = painterResource(id = images[2]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
-            Image(painter = painterResource(id = images[3]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
-            Image(painter = painterResource(id = images[4]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
+            Image(painter = painterResource(id = images[0]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.5.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
+            Image(painter = painterResource(id = images[1]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.5.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
+            Image(painter = painterResource(id = images[2]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.5.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
+            Image(painter = painterResource(id = images[3]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.5.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
+            Image(painter = painterResource(id = images[4]), contentDescription = "Splash Icon", Modifier.padding(horizontal = 0.5.dp, vertical = 6.dp), colorFilter = ColorFilter.tint(imageTint),)
         }
     )
 }

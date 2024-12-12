@@ -295,7 +295,7 @@ fun StatsScreen(gameEngine: GameEngine, navigateToPlay: () -> Unit) {
                     }, stat = pet.value.food, enabled = isIdle, statImages = foodImages)
                 }
                 1 -> {
-                    val happinessImages = listOf(R.drawable.baseline_circle_outline_24, R.drawable.baseline_play_arrow_24, R.drawable.baseline_close_24)
+                    val happinessImages = listOf(R.drawable.happy_face, R.drawable.neutral_face, R.drawable.sad_face)
                     StatsBar(onClick = {
                         navigateToPlay()
                     }, stat = pet.value.happiness, enabled = isIdle, statImages = happinessImages)
