@@ -210,7 +210,8 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
             onClick = {
                 navigateToPlay()
             },
-            Modifier.constrainAs(playButton) {
+            enabled = isIdle,
+            modifier = Modifier.constrainAs(playButton) {
                 start.linkTo(statsButton.end)
                 bottom.linkTo(statsButton.bottom, margin = 12.dp)
             },
@@ -286,9 +287,10 @@ fun StatsScreen(gameEngine: GameEngine) {
 
     ) {
         item {
-            FoodBar(onClick = {
+            val foodImages = listOf(R.drawable.food_icon_100, R.drawable.food_icon_75, R.drawable.food_icon_50, R.drawable.food_icon_25, R.drawable.food_icon_0)
+            StatsBar(onClick = {
                 gameEngine.feedPet()
-            }, food = pet.value.food, enabled = isIdle)
+            }, stat = pet.value.food, enabled = isIdle, statImages = foodImages)
         }
     }
 }
