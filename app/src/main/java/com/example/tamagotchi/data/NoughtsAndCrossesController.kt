@@ -17,7 +17,6 @@ import kotlin.random.Random
 class NoughtsAndCrossesController(
     private val gameEngine : GameEngine
 ) {
-
     private val mutex = Mutex()
 
     private val mutableSquares = MutableStateFlow(
@@ -67,7 +66,8 @@ class NoughtsAndCrossesController(
             gameOver = winConditions.first || winConditions.second || !winConditions.third
             if(gameOver) {
                 gameEngine.scope.launch {
-                    delay(1000)
+                    gameEngine.playWithPet(GameState.NOUGHTS_AND_CROSSES_HAPPINESS_VALUE)
+                    delay(750)
                     mutex.withLock {
                         mutablePlayerWin.update { winConditions.first }
                         mutablePetWin.update { winConditions.second }

@@ -75,10 +75,22 @@ class GameEngine(
                     }
                     var needsFood = false
 
+                    var happinessChange = Pet.HAPPINESS_CHANGE_PER_TICK
+                    if(isNight) {
+                        happinessChange *= Pet.SLEEP_HAPPINESS_DIFFERENCE
+                    }
+
+                    var needsHappiness = false
+
                     mutablePet.update {
-                        val newFood = getNewFood(it.food, foodChange)
+                        val newFood = getNewStat(it.food, foodChange)
                         if(newFood <= Pet.FOOD_THRESHOLD) {
                             needsFood = true
+                        }
+
+                        val newHappiness = getNewStat(it.happiness, happinessChange)
+                        if(newHappiness <= Pet.HAPPINESS_THRESHOLD) {
+                            needsHappiness = true
                         }
 
                         val newStatus = if(isNight && it.status == Status.IDLE) {
@@ -91,6 +103,7 @@ class GameEngine(
                         }
                         it.copy(
                             newFood = newFood,
+                            newHappiness = newHappiness,
                             newStatus = newStatus
                         )
                     }
@@ -101,25 +114,31 @@ class GameEngine(
                     else {
                         removeNeed(Needs.FOOD)
                     }
+                    if(needsHappiness) {
+                        addNeed(Needs.HAPPINESS)
+                    }
+                    else {
+                        removeNeed(Needs.HAPPINESS)
+                    }
                 }
             }
         }
     }
-    private fun getNewFood(currentFood: Float, changeBy: Float): Float {
-        var newFood = currentFood + changeBy
-        if(newFood < 0F) {
-            newFood = 0F
+    private fun getNewStat(currentStat: Float, changeBy: Float): Float {
+        var newStat = currentStat + changeBy
+        if(newStat < 0F) {
+            newStat = 0F
         }
-        if(newFood > Pet.MAX_STATS) {
-            newFood = Pet.MAX_STATS
+        if(newStat > Pet.MAX_STATS) {
+            newStat = Pet.MAX_STATS
         }
-        return newFood
+        return newStat
     }
 
     private fun changeFood(changeBy: Float): Boolean {
         var needsFood = false
         mutablePet.update {
-            val newFood = getNewFood(it.food, changeBy)
+            val newFood = getNewStat(it.food, changeBy)
             if(newFood <= Pet.FOOD_THRESHOLD) {
                 needsFood = true
             }
@@ -182,6 +201,25 @@ class GameEngine(
                     it.copy(newStatus = oldStatus)
                 }
             }
+        }
+    }
+
+    fun playWithPet(happinessChange : Float) {
+        var needsHappiness = false
+        mutablePet.update {
+            val newHappiness = getNewStat(it.happiness, happinessChange)
+            if(newHappiness <= Pet.HAPPINESS_THRESHOLD) {
+                needsHappiness = true
+            }
+            it.copy(
+                newHappiness = newHappiness
+            )
+        }
+        if(needsHappiness) {
+            addNeed(Needs.HAPPINESS)
+        }
+        else {
+            removeNeed(Needs.HAPPINESS)
         }
     }
 

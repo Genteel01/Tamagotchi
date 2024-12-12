@@ -72,6 +72,10 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun SetupNavigation() {
         navController = rememberSwipeDismissableNavController()
+
+        val navigateToPlay = {
+            navController.navigate("noughts_and_crosses_screen")
+        }
         SwipeDismissableNavHost(
             navController = navController,
             startDestination = "game_screen"
@@ -80,12 +84,10 @@ class MainActivity : ComponentActivity() {
                 WearApp(gameEngine, navigateToStats = {
                     navController.navigate("stats_screen")
                 },
-                navigateToPlay = {
-                    navController.navigate("noughts_and_crosses_screen")
-                })
+                navigateToPlay = navigateToPlay)
             }
             composable("stats_screen") {
-                StatsScreen(gameEngine)
+                StatsScreen(gameEngine, navigateToPlay = navigateToPlay)
             }
             composable("noughts_and_crosses_screen") {
                 NoughtsAndCrossesScreen(NoughtsAndCrossesController(gameEngine))
@@ -270,7 +272,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
 }
 
 @Composable
-fun StatsScreen(gameEngine: GameEngine) {
+fun StatsScreen(gameEngine: GameEngine, navigateToPlay: () -> Unit) {
     val pet = gameEngine.pet.collectAsState(initial = Pet(size = 0.3f))
     val listState = rememberScalingLazyListState()
 
@@ -281,16 +283,24 @@ fun StatsScreen(gameEngine: GameEngine) {
     ScalingLazyColumn(
         modifier = Modifier
             .fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
         state = listState,
 
     ) {
-        item {
-            val foodImages = listOf(R.drawable.food_icon_100, R.drawable.food_icon_75, R.drawable.food_icon_50, R.drawable.food_icon_25, R.drawable.food_icon_0)
-            StatsBar(onClick = {
-                gameEngine.feedPet()
-            }, stat = pet.value.food, enabled = isIdle, statImages = foodImages)
+        items(2) { i ->
+            when(i) {
+                0 -> {
+                    val foodImages = listOf(R.drawable.food_icon_100, R.drawable.food_icon_75, R.drawable.food_icon_50, R.drawable.food_icon_25, R.drawable.food_icon_0)
+                    StatsBar(onClick = {
+                        gameEngine.feedPet()
+                    }, stat = pet.value.food, enabled = isIdle, statImages = foodImages)
+                }
+                1 -> {
+                    val happinessImages = listOf(R.drawable.baseline_circle_outline_24, R.drawable.baseline_play_arrow_24, R.drawable.baseline_close_24)
+                    StatsBar(onClick = {
+                        navigateToPlay()
+                    }, stat = pet.value.happiness, enabled = isIdle, statImages = happinessImages)
+                }
+            }
         }
     }
 }
