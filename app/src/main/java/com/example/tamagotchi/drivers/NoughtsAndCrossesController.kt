@@ -28,6 +28,16 @@ class NoughtsAndCrossesController(
     private val mutableWinCondition = MutableStateFlow(MinigameStates.ONGOING)
     val winCondition: Flow<MinigameStates> = mutableWinCondition
 
+    fun resetGame() {
+        mutableWinCondition.update { MinigameStates.ONGOING }
+        mutableSquares.update {
+            mutableListOf(
+                mutableListOf(SquareStates.BLANK, SquareStates.BLANK, SquareStates.BLANK),
+                mutableListOf(SquareStates.BLANK, SquareStates.BLANK, SquareStates.BLANK),
+                mutableListOf(SquareStates.BLANK, SquareStates.BLANK, SquareStates.BLANK)
+            )
+        }
+    }
     fun playerMarkSquare(xPos: Int, yPos: Int) {
         if(mutableSquares.value[yPos][xPos] != SquareStates.BLANK) {
             return
