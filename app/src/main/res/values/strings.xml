@@ -8,4 +8,7 @@
     <string name="game_win_text">You Win!</string>
     <string name="game_lose_text">Pet Wins!</string>
     <string name="game_draw_text">Draw!</string>
+    <string name="default_game_name">Game</string>
+    <string name="noughts_and_crosses_name">Noughts &amp; Crosses</string>
+    <string name="rock_paper_scissors_name">Rock Paper Scissors</string>
 </resources>

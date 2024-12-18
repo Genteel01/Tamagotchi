@@ -59,7 +59,9 @@ class MainActivity : ComponentActivity() {
             TamagotchiTheme {
                 Box(Modifier.fillMaxSize()) {
                     SetupNavigation()
-                    Overlay(modifier = Modifier.fillMaxSize().align(Alignment.Center))
+                    Overlay(modifier = Modifier
+                        .fillMaxSize()
+                        .align(Alignment.Center))
                 }
             }
         }
@@ -72,7 +74,7 @@ class MainActivity : ComponentActivity() {
         navController = rememberSwipeDismissableNavController()
 
         val navigateToPlay = {
-            navController.navigate("noughts_and_crosses_screen")
+            navController.navigate("play_screen")
         }
         SwipeDismissableNavHost(
             navController = navController,
@@ -87,7 +89,13 @@ class MainActivity : ComponentActivity() {
             composable("stats_screen") {
                 StatsScreen(gameEngine, navigateToPlay = navigateToPlay)
             }
+            composable("play_screen") {
+                GamesScreen(navigateToNAC = { navController.navigate("noughts_and_crosses_screen") }, navigateToRPC = { navController.navigate("rock_paper_scissors_screen") })
+            }
             composable("noughts_and_crosses_screen") {
+                NoughtsAndCrossesScreen(NoughtsAndCrossesController(gameEngine))
+            }
+            composable("rock_paper_scissors_screen") {
                 RockPaperScissorsScreen(RockPaperScissorsController(gameEngine))
             }
 
