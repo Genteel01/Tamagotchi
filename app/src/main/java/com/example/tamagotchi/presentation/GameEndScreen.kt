@@ -2,6 +2,7 @@ package com.example.tamagotchi.presentation
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
@@ -13,13 +14,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.wear.compose.material.MaterialTheme
+import androidx.wear.compose.material.OutlinedCompactButton
 import androidx.wear.compose.material.Text
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.MinigameStates
 import com.example.tamagotchi.data.Pet
+import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
 
 @Composable
-fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier) {
+fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier, restartBehaviour: (() -> Unit)? = null) {
     val radius =
         LocalConfiguration.current.screenWidthDp.coerceAtMost(LocalConfiguration.current.screenHeightDp)
 
@@ -27,7 +30,7 @@ fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier) {
     ConstraintLayout(
         modifier = modifier
     ) {
-        val (finishText, character, speechIcon, needIcon) = createRefs()
+        val (finishText, character, speechIcon, needIcon, restartButton) = createRefs()
 
         if(state != MinigameStates.ONGOING) {
             var text = stringResource(id = R.string.game_draw_text)
@@ -41,7 +44,7 @@ fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier) {
             }
             val imageSize = (Pet.PET_SIZE * radius).dp
             Image(painter = painterResource(id = R.drawable.fox),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier
                     .size(imageSize)
@@ -53,7 +56,7 @@ fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier) {
                     }
             )
             Image(painter = painterResource(id = R.drawable.speech_bubble),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier
                     .constrainAs(speechIcon) {
@@ -65,7 +68,7 @@ fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier) {
                     .height((radius * 0.25f).dp)
             )
             Image(painter = painterResource(id = faceIcon),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier
                     .constrainAs(needIcon) {
@@ -81,9 +84,32 @@ fun GameEndScreen(state: MinigameStates, modifier: Modifier = Modifier) {
                 modifier = Modifier.constrainAs(finishText) {
                     start.linkTo(parent.start)
                     end.linkTo(parent.end)
-                    top.linkTo(character.bottom)
-                    bottom.linkTo(parent.bottom)
+                    top.linkTo(parent.top)
+                    bottom.linkTo(character.top)
                 })
+
+            if(restartBehaviour != null) {
+                //Restart button
+                OutlinedCompactButton(
+                    onClick = {
+                        restartBehaviour()
+                    },
+                    modifier = Modifier.constrainAs(restartButton) {
+                        start.linkTo(parent.start)
+                        end.linkTo(parent.end)
+                        bottom.linkTo(parent.bottom)
+                        top.linkTo(character.bottom)
+                    },
+                    border = myOutlinedButtonBorder()
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.baseline_replay_24),
+                        colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                        contentDescription = "",
+                        modifier = Modifier.padding(6.dp)
+                    )
+                }
+            }
         }
     }
 
