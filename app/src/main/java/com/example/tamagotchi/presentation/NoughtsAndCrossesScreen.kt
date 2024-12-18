@@ -133,7 +133,7 @@ fun NoughtsAndCrossesScreen(controller: NoughtsAndCrossesController) {
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                     modifier = Modifier
                         .size((radius * 0.2).dp)
-                        .clickable { controller.playerMarkSquare(1, 0) }
+                        .clickable { controller.playerMarkSquare(0, 1) }
                         .constrainAs(topMiddle) {
                             start.linkTo(topLeft.end)
                             end.linkTo(topRight.start)
@@ -145,7 +145,7 @@ fun NoughtsAndCrossesScreen(controller: NoughtsAndCrossesController) {
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                     modifier = Modifier
                         .size((radius * 0.2).dp)
-                        .clickable { controller.playerMarkSquare(2, 0) }
+                        .clickable { controller.playerMarkSquare(0, 2) }
                         .constrainAs(topRight) {
                             end.linkTo(parent.end)
                             top.linkTo(parent.top)
@@ -156,7 +156,7 @@ fun NoughtsAndCrossesScreen(controller: NoughtsAndCrossesController) {
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                     modifier = Modifier
                         .size((radius * 0.2).dp)
-                        .clickable { controller.playerMarkSquare(0, 1) }
+                        .clickable { controller.playerMarkSquare(1, 0) }
                         .constrainAs(middleLeft) {
                             start.linkTo(parent.start)
                             top.linkTo(topLeft.bottom)
@@ -181,7 +181,7 @@ fun NoughtsAndCrossesScreen(controller: NoughtsAndCrossesController) {
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                     modifier = Modifier
                         .size((radius * 0.2).dp)
-                        .clickable { controller.playerMarkSquare(2, 1) }
+                        .clickable { controller.playerMarkSquare(1, 2) }
                         .constrainAs(middleRight) {
                             end.linkTo(parent.end)
                             top.linkTo(topRight.bottom)
@@ -193,7 +193,7 @@ fun NoughtsAndCrossesScreen(controller: NoughtsAndCrossesController) {
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                     modifier = Modifier
                         .size((radius * 0.2).dp)
-                        .clickable { controller.playerMarkSquare(0, 2) }
+                        .clickable { controller.playerMarkSquare(2, 0) }
                         .constrainAs(bottomLeft) {
                             start.linkTo(parent.start)
                             bottom.linkTo(parent.bottom)
@@ -204,7 +204,7 @@ fun NoughtsAndCrossesScreen(controller: NoughtsAndCrossesController) {
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                     modifier = Modifier
                         .size((radius * 0.2).dp)
-                        .clickable { controller.playerMarkSquare(1, 2) }
+                        .clickable { controller.playerMarkSquare(2, 1) }
                         .constrainAs(bottomMiddle) {
                             start.linkTo(bottomLeft.end)
                             end.linkTo(bottomRight.start)

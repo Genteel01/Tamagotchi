@@ -38,8 +38,8 @@ class NoughtsAndCrossesController(
             )
         }
     }
-    fun playerMarkSquare(xPos: Int, yPos: Int) {
-        if(mutableSquares.value[yPos][xPos] != SquareStates.BLANK) {
+    fun playerMarkSquare(row: Int, column: Int) {
+        if(mutableSquares.value[row][column] != SquareStates.BLANK) {
             return
         }
         mutableSquares.update {
@@ -52,14 +52,14 @@ class NoughtsAndCrossesController(
             var gameOver = winConditions.first || winConditions.second || !winConditions.third
 
             if(!gameOver) {
-                newList[yPos][xPos] = SquareStates.NOUGHT
+                newList[row][column] = SquareStates.NOUGHT
             }
 
             winConditions = checkForMatches(newList)
             gameOver = winConditions.first || winConditions.second || !winConditions.third
             if(!gameOver) {
                 val aiCoords = chooseAiMove(newList)
-                newList[aiCoords.second][aiCoords.first] = SquareStates.CROSS
+                newList[aiCoords.first][aiCoords.second] = SquareStates.CROSS
                 winConditions = checkForMatches(newList)
             }
 
@@ -123,14 +123,14 @@ class NoughtsAndCrossesController(
     }
 
     private fun chooseAiMove(squares : MutableList<MutableList<SquareStates>>) : Pair<Int, Int> {
-        var xPosPet = Random.nextInt(3)
-        var yPosPet = Random.nextInt(3)
-        while(squares[yPosPet][xPosPet] != SquareStates.BLANK) {
-            xPosPet = Random.nextInt(3)
-            yPosPet = Random.nextInt(3)
+        var rowPet = Random.nextInt(3)
+        var columnPet = Random.nextInt(3)
+        while(squares[rowPet][columnPet] != SquareStates.BLANK) {
+            rowPet = Random.nextInt(3)
+            columnPet = Random.nextInt(3)
         }
 
-        return Pair(xPosPet, yPosPet)
+        return Pair(rowPet, columnPet)
     }
 }
 
