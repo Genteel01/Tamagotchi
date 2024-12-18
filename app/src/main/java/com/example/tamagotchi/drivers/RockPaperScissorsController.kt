@@ -28,6 +28,12 @@ class RockPaperScissorsController(
     private val mutablePetInput = MutableStateFlow(RockPaperScissorsMoves.NONE)
     val petInput: Flow<RockPaperScissorsMoves> = mutablePetInput
 
+    fun resetGame() {
+        mutableWinCondition.update { MinigameStates.ONGOING }
+        mutableAvailableForInput.update { true }
+        mutablePlayerInput.update { RockPaperScissorsMoves.NONE }
+        mutablePetInput.update { RockPaperScissorsMoves.NONE }
+    }
     fun playerMoved(move: RockPaperScissorsMoves) {
         gameEngine.scope.launch {
             mutex.withLock {

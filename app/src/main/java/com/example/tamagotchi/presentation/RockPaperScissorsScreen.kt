@@ -69,7 +69,7 @@ fun RockPaperScissorsScreen(controller: RockPaperScissorsController) {
                 top.linkTo(parent.top)
                 bottom.linkTo(parent.bottom)
                 end.linkTo(parent.end)
-            })
+            }, restartBehaviour = {controller.resetGame()})
         if(winCondition.value == MinigameStates.ONGOING) {
             //Paper Button
             OutlinedCompactButton(
