@@ -13,7 +13,7 @@ import com.example.tamagotchi.data.Status
 
 @Composable
 fun StatsScreen(gameEngine: GameEngine, navigateToPlay: () -> Unit) {
-    val pet = gameEngine.pet.collectAsState(initial = Pet(size = 0.3f))
+    val pet = gameEngine.pet.collectAsState(initial = Pet())
     val listState = rememberScalingLazyListState()
 
     val status = pet.value.status
