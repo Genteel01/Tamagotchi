@@ -254,7 +254,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
                     .width((radius * 0.25f).dp)
                     .height((radius * 0.25f).dp)
             )
-            Image(painter = painterResource(id = R.drawable.food_icon_100),
+            Image(painter = painterResource(id = petNeedIcon),
                 contentDescription = "Splash Icon",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier

@@ -1,6 +1,5 @@
 package com.example.tamagotchi.presentation
 
-import androidx.compose.ui.unit.dp
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.data.Needs
@@ -36,7 +35,7 @@ class GameEngine(
     private fun addNeed(need: Needs) {
         if(!currentNeeds.contains(need)) {
             currentNeeds.add(need)
-            currentNeeds.sortDescending()
+            currentNeeds.sort()
             handleNewNeedIcon()
         }
     }

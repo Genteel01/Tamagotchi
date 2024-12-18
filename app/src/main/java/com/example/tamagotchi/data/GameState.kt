@@ -19,7 +19,7 @@ class GameState() {
     }
 
     companion object {
-        val NEED_ICON_LIST : IntList = intListOf(R.drawable.food_icon_100, R.drawable.baseline_play_arrow_24)
+        val NEED_ICON_LIST : IntList = intListOf(R.drawable.food_icon_100, R.drawable.sad_face)
 
         const val NOUGHTS_AND_CROSSES_HAPPINESS_VALUE = 1.5f
     }
