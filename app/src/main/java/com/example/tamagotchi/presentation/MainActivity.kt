@@ -103,8 +103,8 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
 
     val radius =
         LocalConfiguration.current.screenWidthDp.coerceAtMost(LocalConfiguration.current.screenHeightDp)
-    val pet = gameEngine.pet.collectAsState(initial = Pet(size = 0.3f))
-    val imageSize = (pet.value.petSize * radius).dp
+    val pet = gameEngine.pet.collectAsState(initial = Pet())
+    val imageSize = (Pet.PET_SIZE * radius).dp
 
     val status = pet.value.status
     val isFeeding = status == Status.FEEDING

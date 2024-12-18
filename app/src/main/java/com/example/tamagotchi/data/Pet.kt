@@ -2,13 +2,13 @@ package com.example.tamagotchi.data
 
 import java.time.LocalTime
 
-class Pet(size: Float) {
+class Pet() {
     var food : Float = MAX_STATS
     var happiness : Float = MAX_STATS
-    var petSize : Float = size
     var status : Status = Status.IDLE
 
     companion object {
+        const val PET_SIZE = 0.3f
         const val MAX_STATS : Float = 10F
         const val FOOD_THRESHOLD : Float = MAX_STATS * 0.25f
         const val FOOD_CHANGE_PER_TICK = -0.5f
@@ -21,10 +21,8 @@ class Pet(size: Float) {
         val SLEEP_END_TIME: LocalTime = LocalTime.of(6, 0)
     }
 
-    fun copy(newFood: Float = food, newSize: Float = petSize, newStatus: Status = status, newHappiness: Float = happiness):Pet {
-        val newPet = Pet(
-            size = newSize
-        )
+    fun copy(newFood: Float = food, newStatus: Status = status, newHappiness: Float = happiness):Pet {
+        val newPet = Pet()
         newPet.food = newFood
         newPet.status = newStatus
         newPet.happiness = newHappiness

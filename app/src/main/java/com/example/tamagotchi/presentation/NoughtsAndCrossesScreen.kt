@@ -86,7 +86,7 @@ fun NoughtsAndCrossesScreen(noughtsAndCrossesController: NoughtsAndCrossesContro
                     faceIcon = R.drawable.happy_face
                     text = "Pet Wins"
                 }
-                val imageSize = (0.3f * radius).dp
+                val imageSize = (Pet.PET_SIZE * radius).dp
                 Image(painter = painterResource(id = R.drawable.fox),
                     contentDescription = "Splash Icon",
                     colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
