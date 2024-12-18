@@ -10,6 +10,7 @@ import androidx.wear.compose.material.PositionIndicator
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.data.Status
+import com.example.tamagotchi.drivers.GameEngine
 
 @Composable
 fun StatsScreen(gameEngine: GameEngine, navigateToPlay: () -> Unit) {

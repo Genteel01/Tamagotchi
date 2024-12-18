@@ -19,9 +19,8 @@ import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.MinigameStates
-import com.example.tamagotchi.data.NoughtsAndCrossesController
-import com.example.tamagotchi.data.Pet
-import com.example.tamagotchi.data.SquareStates
+import com.example.tamagotchi.drivers.NoughtsAndCrossesController
+import com.example.tamagotchi.drivers.SquareStates
 
 @Composable
 fun NoughtsAndCrossesScreen(noughtsAndCrossesController: NoughtsAndCrossesController) {

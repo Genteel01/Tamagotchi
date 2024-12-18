@@ -1,4 +1,4 @@
-package com.example.tamagotchi.presentation
+package com.example.tamagotchi.drivers
 
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
