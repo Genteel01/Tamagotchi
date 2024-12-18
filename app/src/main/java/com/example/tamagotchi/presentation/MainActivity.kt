@@ -40,6 +40,7 @@ import com.example.tamagotchi.drivers.NoughtsAndCrossesController
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.data.Status
 import com.example.tamagotchi.drivers.GameEngine
+import com.example.tamagotchi.drivers.RockPaperScissorsController
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonColours
@@ -87,7 +88,7 @@ class MainActivity : ComponentActivity() {
                 StatsScreen(gameEngine, navigateToPlay = navigateToPlay)
             }
             composable("noughts_and_crosses_screen") {
-                NoughtsAndCrossesScreen(NoughtsAndCrossesController(gameEngine))
+                RockPaperScissorsScreen(RockPaperScissorsController(gameEngine))
             }
 
         }
@@ -141,7 +142,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
         val (foodButton, statsButton, character, foodIcon, needIcon, speechIcon, sleepText, playButton) = createRefs()
 
         Image(painter = painterResource(id = petIcon),
-            contentDescription = "Splash Icon",
+            contentDescription = "",
             colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
             modifier = Modifier
                 .size(imageSize)
@@ -183,10 +184,11 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
             Image(
                 painter = painterResource(id = foodImage),
                 colorFilter = ColorFilter.tint(foodButtonTint),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 modifier = Modifier.padding(6.dp)
             )
         }
+        //Stats button
         OutlinedCompactButton(
             onClick = {
                 navigateToStats()
@@ -201,10 +203,11 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
             Image(
                 painter = painterResource(id = R.drawable.baseline_query_stats_24),
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 modifier = Modifier.padding(6.dp)
             )
         }
+        //Play button
         OutlinedCompactButton(
             onClick = {
                 navigateToPlay()
@@ -219,13 +222,13 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
             Image(
                 painter = painterResource(id = R.drawable.baseline_play_arrow_24),
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 modifier = Modifier.padding(6.dp)
             )
         }
         if(isFeeding) {
             Image(painter = painterResource(id = feedImage),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier
                     .constrainAs(foodIcon) {
@@ -240,7 +243,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
         }
         if(petNeedIcon != null) {
             Image(painter = painterResource(id = R.drawable.speech_bubble),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier
                     .constrainAs(speechIcon) {
@@ -252,7 +255,7 @@ fun WearApp(gameEngine: GameEngine, navigateToStats: () -> Unit, navigateToPlay:
                     .height((radius * 0.25f).dp)
             )
             Image(painter = painterResource(id = petNeedIcon),
-                contentDescription = "Splash Icon",
+                contentDescription = "",
                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
                 modifier = Modifier
                     .constrainAs(needIcon) {
