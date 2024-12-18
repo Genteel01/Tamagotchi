@@ -21,9 +21,7 @@ class GameEngine(
 ) {
     private val mutex = Mutex()
     private val mutablePet = MutableStateFlow(
-        Pet(
-            size = 0.28f
-        )
+        Pet()
     )
     val pet: Flow<Pet> = mutablePet
 
