@@ -29,3 +29,10 @@ enum class Needs {
     FOOD,
     HAPPINESS
 }
+
+enum class MinigameStates {
+    WIN,
+    LOSS,
+    DRAW,
+    ONGOING
+}

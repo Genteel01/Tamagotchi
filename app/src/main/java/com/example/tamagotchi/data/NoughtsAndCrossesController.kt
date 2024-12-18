@@ -24,14 +24,8 @@ class NoughtsAndCrossesController(
     )
     val squares: Flow<MutableList<MutableList<SquareStates>>> = mutableSquares
 
-    private val mutablePlayerWin = MutableStateFlow(false)
-    val playerWin: Flow<Boolean> = mutablePlayerWin
-
-    private val mutablePetWin = MutableStateFlow(false)
-    val petWin: Flow<Boolean> = mutablePetWin
-
-    private val mutableNoWin = MutableStateFlow(false)
-    val noWin: Flow<Boolean> = mutableNoWin
+    private val mutableWinCondition = MutableStateFlow(MinigameStates.ONGOING)
+    val winCondition: Flow<MinigameStates> = mutableWinCondition
 
     fun playerMarkSquare(xPos: Int, yPos: Int) {
         if(mutableSquares.value[yPos][xPos] != SquareStates.BLANK) {
@@ -65,9 +59,17 @@ class NoughtsAndCrossesController(
                     gameEngine.playWithPet(GameState.NOUGHTS_AND_CROSSES_HAPPINESS_VALUE)
                     delay(750)
                     mutex.withLock {
-                        mutablePlayerWin.update { winConditions.first }
-                        mutablePetWin.update { winConditions.second }
-                        mutableNoWin.update { !winConditions.third }
+                        mutableWinCondition.update {
+                            if(winConditions.first) {
+                                MinigameStates.WIN
+                            }
+                            else if(winConditions.second) {
+                                MinigameStates.LOSS
+                            }
+                            else {
+                                MinigameStates.DRAW
+                            }
+                        }
                     }
                 }
             }

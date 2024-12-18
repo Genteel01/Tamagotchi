@@ -1,40 +1,27 @@
 package com.example.tamagotchi.presentation
 
-import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
-import androidx.lifecycle.lifecycleScope
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.material.MaterialTheme
-import androidx.wear.compose.material.OutlinedCompactButton
-import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Text
 import com.example.tamagotchi.R
-import com.example.tamagotchi.data.GameState
+import com.example.tamagotchi.data.MinigameStates
 import com.example.tamagotchi.data.NoughtsAndCrossesController
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.data.SquareStates
-import com.example.tamagotchi.data.Status
-import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
-import com.example.tamagotchi.presentation.theme.myOutlinedButtonColours
 
 @Composable
 fun NoughtsAndCrossesScreen(noughtsAndCrossesController: NoughtsAndCrossesController) {
@@ -47,9 +34,7 @@ fun NoughtsAndCrossesScreen(noughtsAndCrossesController: NoughtsAndCrossesContro
         mutableListOf(SquareStates.BLANK, SquareStates.BLANK, SquareStates.BLANK)
     ))
 
-    val playerWin = noughtsAndCrossesController.playerWin.collectAsState(initial = false)
-    val petWin = noughtsAndCrossesController.petWin.collectAsState(initial = false)
-    val noWin = noughtsAndCrossesController.noWin.collectAsState(initial = false)
+    val winCondition = noughtsAndCrossesController.winCondition.collectAsState(initial = MinigameStates.ONGOING)
 
     val imageList = mutableListOf<Int>()
 
@@ -74,65 +59,17 @@ fun NoughtsAndCrossesScreen(noughtsAndCrossesController: NoughtsAndCrossesContro
                 .fillMaxSize()
         ) {
             val (topLeft, topMiddle, topRight, middleLeft, middleMiddle, middleRight, bottomLeft, bottomMiddle, bottomRight, verticalOne, verticalTwo, horizontalOne, horizontalTwo) = createRefs()
-            val (finishText, character, speechIcon, needIcon) = createRefs()
+            val (endScreen) = createRefs()
 
-            if(playerWin.value || petWin.value || noWin.value) {
-                var text = "Draw"
-                var faceIcon = R.drawable.neutral_face
-                if(playerWin.value) {
-                    faceIcon = R.drawable.sad_face
-                    text = "You Win"
-                } else if(petWin.value) {
-                    faceIcon = R.drawable.happy_face
-                    text = "Pet Wins"
-                }
-                val imageSize = (Pet.PET_SIZE * radius).dp
-                Image(painter = painterResource(id = R.drawable.fox),
-                    contentDescription = "Splash Icon",
-                    colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
-                    modifier = Modifier
-                        .size(imageSize)
-                        .constrainAs(character) {
-                            start.linkTo(parent.start)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                            end.linkTo(parent.end)
-                        }
-                )
-                Image(painter = painterResource(id = R.drawable.speech_bubble),
-                    contentDescription = "Splash Icon",
-                    colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
-                    modifier = Modifier
-                        .constrainAs(speechIcon) {
-                            end.linkTo(character.start, margin = 8.dp)
-                            bottom.linkTo(character.bottom, margin = imageSize * 0.6f)
-                            top.linkTo(character.top)
-                        }
-                        .width((radius * 0.25f).dp)
-                        .height((radius * 0.25f).dp)
-                )
-                Image(painter = painterResource(id = faceIcon),
-                    contentDescription = "Splash Icon",
-                    colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
-                    modifier = Modifier
-                        .constrainAs(needIcon) {
-                            start.linkTo(speechIcon.start)
-                            end.linkTo(speechIcon.end)
-                            bottom.linkTo(speechIcon.bottom, margin = (radius * 0.04f).dp)
-                            top.linkTo(speechIcon.top)
-                        }
-                        .width((radius * 0.14f).dp)
-                        .height((radius * 0.14f).dp)
-                )
-                Text(text = text, color = MaterialTheme.colors.primary,
-                    modifier = Modifier.constrainAs(finishText) {
-                        start.linkTo(parent.start)
-                        end.linkTo(parent.end)
-                        top.linkTo(character.bottom)
-                        bottom.linkTo(parent.bottom)
-                    })
-            }
-            else {
+            GameEndScreen(state = winCondition.value, modifier = Modifier
+                .fillMaxSize()
+                .constrainAs(endScreen) {
+                    start.linkTo(parent.start)
+                    top.linkTo(parent.top)
+                    bottom.linkTo(parent.bottom)
+                    end.linkTo(parent.end)
+                })
+            if(winCondition.value == MinigameStates.ONGOING) {
                 Text(text = "",
                     modifier = Modifier
                         .height((radius * 0.9).dp)
