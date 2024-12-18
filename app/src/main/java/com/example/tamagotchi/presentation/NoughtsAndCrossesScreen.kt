@@ -73,21 +73,62 @@ fun NoughtsAndCrossesScreen(noughtsAndCrossesController: NoughtsAndCrossesContro
             modifier = Modifier
                 .fillMaxSize()
         ) {
-            val (topLeft, topMiddle, topRight, middleLeft, middleMiddle, middleRight, bottomLeft, bottomMiddle, bottomRight, verticalOne, verticalTwo, horizontalOne, horizontalTwo, finishText) = createRefs()
+            val (topLeft, topMiddle, topRight, middleLeft, middleMiddle, middleRight, bottomLeft, bottomMiddle, bottomRight, verticalOne, verticalTwo, horizontalOne, horizontalTwo) = createRefs()
+            val (finishText, character, speechIcon, needIcon) = createRefs()
 
             if(playerWin.value || petWin.value || noWin.value) {
-                val text = if(playerWin.value) {
-                    "You Win"
+                var text = "Draw"
+                var faceIcon = R.drawable.neutral_face
+                if(playerWin.value) {
+                    faceIcon = R.drawable.sad_face
+                    text = "You Win"
                 } else if(petWin.value) {
-                    "Pet Wins"
-                } else {
-                    "Draw"
+                    faceIcon = R.drawable.happy_face
+                    text = "Pet Wins"
                 }
+                val imageSize = (0.3f * radius).dp
+                Image(painter = painterResource(id = R.drawable.fox),
+                    contentDescription = "Splash Icon",
+                    colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                    modifier = Modifier
+                        .size(imageSize)
+                        .constrainAs(character) {
+                            start.linkTo(parent.start)
+                            top.linkTo(parent.top)
+                            bottom.linkTo(parent.bottom)
+                            end.linkTo(parent.end)
+                        }
+                )
+                Image(painter = painterResource(id = R.drawable.speech_bubble),
+                    contentDescription = "Splash Icon",
+                    colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                    modifier = Modifier
+                        .constrainAs(speechIcon) {
+                            end.linkTo(character.start, margin = 8.dp)
+                            bottom.linkTo(character.bottom, margin = imageSize * 0.6f)
+                            top.linkTo(character.top)
+                        }
+                        .width((radius * 0.25f).dp)
+                        .height((radius * 0.25f).dp)
+                )
+                Image(painter = painterResource(id = faceIcon),
+                    contentDescription = "Splash Icon",
+                    colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),
+                    modifier = Modifier
+                        .constrainAs(needIcon) {
+                            start.linkTo(speechIcon.start)
+                            end.linkTo(speechIcon.end)
+                            bottom.linkTo(speechIcon.bottom, margin = (radius * 0.04f).dp)
+                            top.linkTo(speechIcon.top)
+                        }
+                        .width((radius * 0.14f).dp)
+                        .height((radius * 0.14f).dp)
+                )
                 Text(text = text, color = MaterialTheme.colors.primary,
                     modifier = Modifier.constrainAs(finishText) {
                         start.linkTo(parent.start)
                         end.linkTo(parent.end)
-                        top.linkTo(parent.top)
+                        top.linkTo(character.bottom)
                         bottom.linkTo(parent.bottom)
                     })
             }
