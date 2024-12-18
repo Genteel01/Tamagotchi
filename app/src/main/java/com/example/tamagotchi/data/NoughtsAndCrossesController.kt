@@ -1,9 +1,6 @@
 package com.example.tamagotchi.data
 
-import android.util.Log
-import com.example.tamagotchi.R
 import com.example.tamagotchi.presentation.GameEngine
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -11,7 +8,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import java.lang.Thread.sleep
 import kotlin.random.Random
 
 class NoughtsAndCrossesController(
@@ -102,7 +98,7 @@ class NoughtsAndCrossesController(
                 || ((bottomRowMatch || rightColumnMatch) && squares[2][2] == SquareStates.CROSS)
 
         var freeSquare = false
-        for(row in mutableSquares.value) {
+        for(row in squares) {
             for(square in row) {
                 if(square == SquareStates.BLANK) {
                     freeSquare = true
