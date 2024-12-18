@@ -28,17 +28,43 @@ class RockPaperScissorsController(
     private val mutablePetInput = MutableStateFlow(RockPaperScissorsMoves.NONE)
     val petInput: Flow<RockPaperScissorsMoves> = mutablePetInput
 
+    init {
+       startIdleLoop()
+    }
+
+    fun startIdleLoop() {
+        gameEngine.scope.launch {
+            while(mutableAvailableForInput.value) {
+                mutex.withLock {
+                    mutablePetInput.update {
+                        if(it == RockPaperScissorsMoves.ROCK) {
+                            RockPaperScissorsMoves.PAPER
+                        }
+                        else if(it == RockPaperScissorsMoves.PAPER) {
+                            RockPaperScissorsMoves.SCISSORS
+                        }
+                        else {
+                            RockPaperScissorsMoves.ROCK
+                        }
+                    }
+                }
+                delay(1000)
+            }
+        }
+    }
     fun resetGame() {
         mutableWinCondition.update { MinigameStates.ONGOING }
         mutableAvailableForInput.update { true }
         mutablePlayerInput.update { RockPaperScissorsMoves.NONE }
         mutablePetInput.update { RockPaperScissorsMoves.NONE }
+        startIdleLoop()
     }
     fun playerMoved(move: RockPaperScissorsMoves) {
         gameEngine.scope.launch {
             mutex.withLock {
                 mutableAvailableForInput.update { false }
                 mutablePlayerInput.update { move }
+                mutablePetInput.update { RockPaperScissorsMoves.NONE }
             }
             delay(750)
             val petMove = RockPaperScissorsMoves.entries[Random.nextInt(RockPaperScissorsMoves.entries.size - 1)]
