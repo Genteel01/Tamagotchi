@@ -39,6 +39,7 @@ import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.drivers.NoughtsAndCrossesController
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.data.Status
+import com.example.tamagotchi.drivers.ConnectFourController
 import com.example.tamagotchi.drivers.GameEngine
 import com.example.tamagotchi.drivers.RockPaperScissorsController
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
@@ -90,13 +91,19 @@ class MainActivity : ComponentActivity() {
                 StatsScreen(gameEngine, navigateToPlay = navigateToPlay)
             }
             composable("play_screen") {
-                GamesScreen(navigateToNAC = { navController.navigate("noughts_and_crosses_screen") }, navigateToRPC = { navController.navigate("rock_paper_scissors_screen") })
+                GamesScreen(
+                    navigateToNAC = { navController.navigate("noughts_and_crosses_screen") },
+                    navigateToRPC = { navController.navigate("rock_paper_scissors_screen") },
+                    navigateToCF = { navController.navigate("connect_four_screen") })
             }
             composable("noughts_and_crosses_screen") {
                 NoughtsAndCrossesScreen(NoughtsAndCrossesController(gameEngine))
             }
             composable("rock_paper_scissors_screen") {
                 RockPaperScissorsScreen(RockPaperScissorsController(gameEngine))
+            }
+            composable("connect_four_screen") {
+                ConnectFourScreen(ConnectFourController(gameEngine))
             }
 
         }

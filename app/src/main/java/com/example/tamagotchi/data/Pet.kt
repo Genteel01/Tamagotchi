@@ -15,7 +15,7 @@ class Pet() {
         const val SLEEP_FOOD_DIFFERENCE = 0.5f
         const val HAPPINESS_THRESHOLD : Float = MAX_STATS * 0.25f
         const val HAPPINESS_CHANGE_PER_TICK = -0.25f
-        const val SLEEP_HAPPINESS_DIFFERENCE = 0f
+        const val SLEEP_HAPPINESS_DIFFERENCE = 0.1f
 
         val SLEEP_START_TIME: LocalTime = LocalTime.of(21, 0)
         val SLEEP_END_TIME: LocalTime = LocalTime.of(6, 0)

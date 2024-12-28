@@ -11,4 +11,5 @@
     <string name="default_game_name">Game</string>
     <string name="noughts_and_crosses_name">Noughts &amp; Crosses</string>
     <string name="rock_paper_scissors_name">Rock Paper Scissors</string>
+    <string name="connect_four_name">Connect Four</string>
 </resources>

@@ -20,7 +20,7 @@ import com.example.tamagotchi.R
 import com.example.tamagotchi.presentation.theme.myOutlinedChipBorder
 
 @Composable
-fun GamesScreen(navigateToNAC: () -> Unit, navigateToRPC: () -> Unit) {
+fun GamesScreen(navigateToNAC: () -> Unit, navigateToRPC: () -> Unit, navigateToCF: () -> Unit) {
     val listState = rememberScalingLazyListState()
 
     val imageTint = MaterialTheme.colors.primary
@@ -31,7 +31,7 @@ fun GamesScreen(navigateToNAC: () -> Unit, navigateToRPC: () -> Unit) {
         state = listState,
 
         ) {
-        items(2) { i ->
+        items(3) { i ->
             var icon = R.drawable.baseline_play_arrow_24
             var text = stringResource(id = R.string.default_game_name)
             var click = {}
@@ -45,6 +45,11 @@ fun GamesScreen(navigateToNAC: () -> Unit, navigateToRPC: () -> Unit) {
                     icon = R.drawable.baseline_content_cut_24
                     text = stringResource(R.string.rock_paper_scissors_name)
                     click = navigateToRPC
+                }
+                2 -> {
+                    icon = R.drawable.baseline_grid_4x4_24
+                    text = stringResource(R.string.connect_four_name)
+                    click = navigateToCF
                 }
             }
             OutlinedCompactChip(
