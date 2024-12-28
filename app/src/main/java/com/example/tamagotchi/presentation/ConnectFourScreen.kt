@@ -46,7 +46,8 @@ fun ConnectFourScreen(controller: ConnectFourController) {
 
     val imageColumns = mutableListOf<MutableList<Int>>()
 
-    for(column in squares.value[0]) {
+    //Assumes the grid is square
+    for(row in squares.value) {
         imageColumns.add(mutableListOf())
     }
     for(row in squares.value) {
@@ -71,11 +72,19 @@ fun ConnectFourScreen(controller: ConnectFourController) {
         ) {
             val columns = mutableListOf<ConstrainedLayoutReference>()
 
-            for(column in squares.value[0]) {
+            val verticalDividers = mutableListOf<ConstrainedLayoutReference>()
+            val horizontalDividers = mutableListOf<ConstrainedLayoutReference>()
+            for(i in 0..<squares.value.size) {
                 columns.add(createRef())
+                //Create one fewer dividers than there are rows and columns
+                //Assumes the grid is square
+                if(i != 0) {
+                    verticalDividers.add(createRef())
+                    horizontalDividers.add(createRef())
+                }
             }
-            val (endScreen) = createRefs()
-            val (vert1, vert2, vert3, vert4, vert5, hori1, hori2, hori3, hori4, hori5) = createRefs()
+
+            val endScreen = createRef()
 
             GameEndScreen(state = winCondition.value, modifier = Modifier
                 .fillMaxSize()
@@ -86,127 +95,52 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                     end.linkTo(parent.end)
                 }, restartBehaviour = {controller.resetGame()})
             if(winCondition.value == MinigameStates.ONGOING) {
-                Text(text = "",
-                    modifier = Modifier
-                        .height((radius * 0.9).dp)
-                        .width(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(vert1) {
-                            start.linkTo(parent.start)
-                            end.linkTo(vert2.start)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .height((radius * 0.9).dp)
-                        .width(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(vert2) {
-                            start.linkTo(vert1.end)
-                            end.linkTo(vert3.start)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .height((radius * 0.9).dp)
-                        .width(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(vert3) {
-                            start.linkTo(vert2.end)
-                            end.linkTo(vert4.start)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .height((radius * 0.9).dp)
-                        .width(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(vert4) {
-                            start.linkTo(vert3.end)
-                            end.linkTo(vert5.start)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .height((radius * 0.9).dp)
-                        .width(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(vert5) {
-                            start.linkTo(vert4.end)
-                            end.linkTo(parent.end)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(parent.bottom)
-                        }
-                )
+                for(i in verticalDividers.indices) {
+                    Text(text = "",
+                        modifier = Modifier
+                            .height((radius * 0.9).dp)
+                            .width(1.dp)
+                            .background(MaterialTheme.colors.primaryVariant)
+                            .constrainAs(verticalDividers[i]) {
+                                if(i == 0) {
+                                    start.linkTo(parent.start)
+                                } else {
+                                    start.linkTo(verticalDividers[i - 1].end)
+                                }
+                                if(i == verticalDividers.size - 1) {
+                                    end.linkTo(parent.end)
+                                } else {
+                                    end.linkTo(verticalDividers[i + 1].start)
+                                }
+                                top.linkTo(parent.top)
+                                bottom.linkTo(parent.bottom)
+                            }
+                    )
+                }
 
-                Text(text = "",
-                    modifier = Modifier
-                        .width((radius * 0.9).dp)
-                        .height(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(hori1) {
-                            start.linkTo(parent.start)
-                            end.linkTo(parent.end)
-                            top.linkTo(parent.top)
-                            bottom.linkTo(hori2.top)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .width((radius * 0.9).dp)
-                        .height(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(hori2) {
-                            start.linkTo(parent.start)
-                            end.linkTo(parent.end)
-                            top.linkTo(hori1.bottom)
-                            bottom.linkTo(hori3.top)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .width((radius * 0.9).dp)
-                        .height(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(hori3) {
-                            start.linkTo(parent.start)
-                            end.linkTo(parent.end)
-                            top.linkTo(hori2.bottom)
-                            bottom.linkTo(hori4.top)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .width((radius * 0.9).dp)
-                        .height(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(hori4) {
-                            start.linkTo(parent.start)
-                            end.linkTo(parent.end)
-                            top.linkTo(hori3.bottom)
-                            bottom.linkTo(hori5.top)
-                        }
-                )
-                Text(text = "",
-                    modifier = Modifier
-                        .width((radius * 0.9).dp)
-                        .height(1.dp)
-                        .background(MaterialTheme.colors.primaryVariant)
-                        .constrainAs(hori5) {
-                            start.linkTo(parent.start)
-                            end.linkTo(parent.end)
-                            top.linkTo(hori4.bottom)
-                            bottom.linkTo(parent.bottom)
-                        }
-                )
+                for(i in horizontalDividers.indices) {
+                    Text(text = "",
+                        modifier = Modifier
+                            .width((radius * 0.9).dp)
+                            .height(1.dp)
+                            .background(MaterialTheme.colors.primaryVariant)
+                            .constrainAs(horizontalDividers[i]) {
+                                start.linkTo(parent.start)
+                                end.linkTo(parent.end)
+                                if(i == 0) {
+                                    top.linkTo(parent.top)
+                                } else {
+                                    top.linkTo(horizontalDividers[i - 1].bottom)
+                                }
+                                if(i == horizontalDividers.size - 1) {
+                                    bottom.linkTo(parent.bottom)
+                                } else {
+                                    bottom.linkTo(horizontalDividers[i + 1].top)
+                                }
+                            }
+                    )
+                }
+
                 for(i in columns.indices) {
                     Column(
                         verticalArrangement = Arrangement.SpaceBetween,
@@ -216,14 +150,12 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                             .constrainAs(columns[i]) {
                                 if(i == 0) {
                                     start.linkTo(parent.start)
-                                }
-                                else {
+                                } else {
                                     start.linkTo(columns[i - 1].end)
                                 }
                                 if(i == columns.size - 1) {
                                     end.linkTo(parent.end)
-                                }
-                                else {
+                                } else {
                                     end.linkTo(columns[i + 1].start)
                                 }
                                 top.linkTo(parent.top)
