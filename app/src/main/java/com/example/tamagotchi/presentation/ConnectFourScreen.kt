@@ -45,10 +45,10 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                 imageColumns[i].add(R.drawable.baseline_circle_outline_24)
             }
             else if(row[i] == ConnectFourSquares.PET) {
-                imageColumns[i].add(R.drawable.baseline_remove_circle_outline_24)
+                imageColumns[i].add(R.drawable.baseline_filled_circle_24)
             }
             else {
-                imageColumns[i].add(R.drawable.baseline_close_24)
+                imageColumns[i].add(R.drawable.blank_image)
             }
         }
     }
