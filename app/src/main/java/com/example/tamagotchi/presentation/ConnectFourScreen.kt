@@ -8,8 +8,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
@@ -33,14 +33,7 @@ fun ConnectFourScreen(controller: ConnectFourController) {
     val radius =
         LocalConfiguration.current.screenWidthDp.coerceAtMost(LocalConfiguration.current.screenHeightDp)
 
-    val squares = controller.squares.collectAsState(initial = mutableListOf(
-        mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-        mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-        mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-        mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-        mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-        mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-    ))
+    val squares = controller.squares.collectAsState(initial = controller.getInitialSquareState())
 
     val winCondition = controller.winCondition.collectAsState(initial = MinigameStates.ONGOING)
 
@@ -95,6 +88,7 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                     end.linkTo(parent.end)
                 }, restartBehaviour = {controller.resetGame()})
             if(winCondition.value == MinigameStates.ONGOING) {
+                //Vertical dividers
                 for(i in verticalDividers.indices) {
                     Text(text = "",
                         modifier = Modifier
@@ -117,7 +111,7 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                             }
                     )
                 }
-
+                //Horizontal Dividers
                 for(i in horizontalDividers.indices) {
                     Text(text = "",
                         modifier = Modifier
@@ -140,13 +134,14 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                             }
                     )
                 }
-
+                //Squares
                 for(i in columns.indices) {
                     Column(
                         verticalArrangement = Arrangement.SpaceBetween,
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
                             .fillMaxHeight()
+                            .wrapContentSize(unbounded = true)
                             .constrainAs(columns[i]) {
                                 if(i == 0) {
                                     start.linkTo(parent.start)
@@ -162,7 +157,7 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                                 bottom.linkTo(parent.bottom)
                             }
                     ) {
-                        for(j in 0..<squares.value.size) {
+                        for(j in squares.value.indices) {
                             Image(painter = painterResource(id = imageColumns[i][j]),
                                 contentDescription = "",
                                 colorFilter = ColorFilter.tint(MaterialTheme.colors.primary),

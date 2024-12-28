@@ -17,31 +17,28 @@ class ConnectFourController(
     private val mutex = Mutex()
 
     private val mutableSquares = MutableStateFlow(
-        mutableListOf(
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-        )
+        getInitialSquareState()
     )
     val squares: Flow<MutableList<MutableList<ConnectFourSquares>>> = mutableSquares
 
     private val mutableWinCondition = MutableStateFlow(MinigameStates.ONGOING)
     val winCondition: Flow<MinigameStates> = mutableWinCondition
 
+    fun getInitialSquareState(): MutableList<MutableList<ConnectFourSquares>> {
+        return mutableListOf(
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
+        )
+    }
     fun resetGame() {
         mutableWinCondition.update { MinigameStates.ONGOING }
         mutableSquares.update {
-            mutableListOf(
-                mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-                mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-                mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-                mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-                mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-                mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            )
+            getInitialSquareState()
         }
     }
     fun playerMarkSquare(column: Int) {
@@ -50,12 +47,13 @@ class ConnectFourController(
         }
         mutableSquares.update {
             val newList = mutableListOf(
-                mutableListOf(it[0][0], it[0][1], it[0][2], it[0][3], it[0][4], it[0][5]),
-                mutableListOf(it[1][0], it[1][1], it[1][2], it[1][3], it[1][4], it[1][5]),
-                mutableListOf(it[2][0], it[2][1], it[2][2], it[2][3], it[2][4], it[2][5]),
-                mutableListOf(it[3][0], it[3][1], it[3][2], it[3][3], it[3][4], it[3][5]),
-                mutableListOf(it[4][0], it[4][1], it[4][2], it[4][3], it[4][4], it[4][5]),
-                mutableListOf(it[5][0], it[5][1], it[5][2], it[5][3], it[5][4], it[5][5]),
+                mutableListOf(it[0][0], it[0][1], it[0][2], it[0][3], it[0][4], it[0][5], it[0][6]),
+                mutableListOf(it[1][0], it[1][1], it[1][2], it[1][3], it[1][4], it[1][5], it[1][6]),
+                mutableListOf(it[2][0], it[2][1], it[2][2], it[2][3], it[2][4], it[2][5], it[2][6]),
+                mutableListOf(it[3][0], it[3][1], it[3][2], it[3][3], it[3][4], it[3][5], it[3][6]),
+                mutableListOf(it[4][0], it[4][1], it[4][2], it[4][3], it[4][4], it[4][5], it[4][6]),
+                mutableListOf(it[5][0], it[5][1], it[5][2], it[5][3], it[5][4], it[5][5], it[5][6]),
+                mutableListOf(it[6][0], it[6][1], it[6][2], it[6][3], it[6][4], it[6][5], it[6][6]),
             )
             var winConditions = checkForMatches(newList)
             var gameOver = winConditions.first || winConditions.second || !winConditions.third
@@ -118,29 +116,19 @@ class ConnectFourController(
     }
 
     private fun chooseAiMove(squares : MutableList<MutableList<ConnectFourSquares>>) : Int {
-        var column = Random.nextInt(6)
+        var column = Random.nextInt(squares.size)
         while(squares[0][column] != ConnectFourSquares.BLANK) {
-            column = Random.nextInt(6)
+            column = Random.nextInt(squares.size)
         }
 
         return column
     }
 
     private fun getMoveRow(squares : MutableList<MutableList<ConnectFourSquares>>, column: Int) : Int {
-        if(squares[5][column] == ConnectFourSquares.BLANK) {
-            return 5
-        }
-        if(squares[4][column] == ConnectFourSquares.BLANK) {
-            return 4
-        }
-        if(squares[3][column] == ConnectFourSquares.BLANK) {
-            return 3
-        }
-        if(squares[2][column] == ConnectFourSquares.BLANK) {
-            return 2
-        }
-        if(squares[1][column] == ConnectFourSquares.BLANK) {
-            return 1
+        for(i in squares.size - 1 downTo 0) {
+            if(squares[i][column] == ConnectFourSquares.BLANK) {
+                return i
+            }
         }
         return 0
     }
