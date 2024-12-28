@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -20,27 +19,24 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstrainedLayoutReference
 import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.constraintlayout.compose.Dimension
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.MinigameStates
 import com.example.tamagotchi.drivers.ConnectFourController
 import com.example.tamagotchi.drivers.ConnectFourSquares
-import com.example.tamagotchi.drivers.SquareStates
 
 @Composable
 fun ConnectFourScreen(controller: ConnectFourController) {
-    val radius =
-        LocalConfiguration.current.screenWidthDp.coerceAtMost(LocalConfiguration.current.screenHeightDp)
-
     val squares = controller.squares.collectAsState(initial = controller.getInitialSquareState())
 
     val winCondition = controller.winCondition.collectAsState(initial = MinigameStates.ONGOING)
 
     val imageColumns = mutableListOf<MutableList<Int>>()
 
-    //Assumes the grid is square
-    for(row in squares.value) {
+    //Assumes there is at least one row
+    for(column in squares.value[0]) {
         imageColumns.add(mutableListOf())
     }
     for(row in squares.value) {
@@ -67,14 +63,16 @@ fun ConnectFourScreen(controller: ConnectFourController) {
 
             val verticalDividers = mutableListOf<ConstrainedLayoutReference>()
             val horizontalDividers = mutableListOf<ConstrainedLayoutReference>()
-            for(i in 0..<squares.value.size) {
-                columns.add(createRef())
-                //Create one fewer dividers than there are rows and columns
-                //Assumes the grid is square
+            //Create one fewer divider than there are rows
+            for(i in 0..<squares.value.size - 1) {
+                horizontalDividers.add(createRef())
+            }
+            //Create one fewer divider than there are columns
+            for(i in 0..<squares.value[0].size) {
                 if(i != 0) {
                     verticalDividers.add(createRef())
-                    horizontalDividers.add(createRef())
                 }
+                columns.add(createRef())
             }
 
             val endScreen = createRef()
@@ -92,22 +90,22 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                 for(i in verticalDividers.indices) {
                     Text(text = "",
                         modifier = Modifier
-                            .height((radius * 0.9).dp)
                             .width(1.dp)
                             .background(MaterialTheme.colors.primaryVariant)
                             .constrainAs(verticalDividers[i]) {
                                 if(i == 0) {
-                                    start.linkTo(parent.start)
+                                    start.linkTo(columns.first().start)
                                 } else {
                                     start.linkTo(verticalDividers[i - 1].end)
                                 }
-                                if(i == verticalDividers.size - 1) {
-                                    end.linkTo(parent.end)
+                                if(i == verticalDividers.lastIndex) {
+                                    end.linkTo(columns.last().end)
                                 } else {
                                     end.linkTo(verticalDividers[i + 1].start)
                                 }
-                                top.linkTo(parent.top)
-                                bottom.linkTo(parent.bottom)
+                                top.linkTo(columns.first().top)
+                                bottom.linkTo(columns.first().bottom)
+                                height = Dimension.fillToConstraints
                             }
                     )
                 }
@@ -115,22 +113,22 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                 for(i in horizontalDividers.indices) {
                     Text(text = "",
                         modifier = Modifier
-                            .width((radius * 0.9).dp)
                             .height(1.dp)
                             .background(MaterialTheme.colors.primaryVariant)
                             .constrainAs(horizontalDividers[i]) {
-                                start.linkTo(parent.start)
-                                end.linkTo(parent.end)
+                                start.linkTo(columns.first().start)
+                                end.linkTo(columns.last().end)
                                 if(i == 0) {
-                                    top.linkTo(parent.top)
+                                    top.linkTo(columns.first().top)
                                 } else {
                                     top.linkTo(horizontalDividers[i - 1].bottom)
                                 }
-                                if(i == horizontalDividers.size - 1) {
-                                    bottom.linkTo(parent.bottom)
+                                if(i == horizontalDividers.lastIndex) {
+                                    bottom.linkTo(columns.first().bottom)
                                 } else {
                                     bottom.linkTo(horizontalDividers[i + 1].top)
                                 }
+                                width = Dimension.fillToConstraints
                             }
                     )
                 }
@@ -140,7 +138,6 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                         verticalArrangement = Arrangement.SpaceBetween,
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier
-                            .fillMaxHeight()
                             .wrapContentSize(unbounded = true)
                             .constrainAs(columns[i]) {
                                 if(i == 0) {
@@ -148,7 +145,7 @@ fun ConnectFourScreen(controller: ConnectFourController) {
                                 } else {
                                     start.linkTo(columns[i - 1].end)
                                 }
-                                if(i == columns.size - 1) {
+                                if(i == columns.lastIndex) {
                                     end.linkTo(parent.end)
                                 } else {
                                     end.linkTo(columns[i + 1].start)

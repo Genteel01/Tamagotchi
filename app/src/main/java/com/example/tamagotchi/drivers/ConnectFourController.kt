@@ -32,7 +32,6 @@ class ConnectFourController(
             mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
             mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
             mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
-            mutableListOf(ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK, ConnectFourSquares.BLANK),
         )
     }
     fun resetGame() {
@@ -53,7 +52,6 @@ class ConnectFourController(
                 mutableListOf(it[3][0], it[3][1], it[3][2], it[3][3], it[3][4], it[3][5], it[3][6]),
                 mutableListOf(it[4][0], it[4][1], it[4][2], it[4][3], it[4][4], it[4][5], it[4][6]),
                 mutableListOf(it[5][0], it[5][1], it[5][2], it[5][3], it[5][4], it[5][5], it[5][6]),
-                mutableListOf(it[6][0], it[6][1], it[6][2], it[6][3], it[6][4], it[6][5], it[6][6]),
             )
             var winConditions = checkForMatches(newList)
             var gameOver = winConditions.first || winConditions.second || !winConditions.third
@@ -116,9 +114,9 @@ class ConnectFourController(
     }
 
     private fun chooseAiMove(squares : MutableList<MutableList<ConnectFourSquares>>) : Int {
-        var column = Random.nextInt(squares.size)
+        var column = Random.nextInt(squares[0].size)
         while(squares[0][column] != ConnectFourSquares.BLANK) {
-            column = Random.nextInt(squares.size)
+            column = Random.nextInt(squares[0].size)
         }
 
         return column
