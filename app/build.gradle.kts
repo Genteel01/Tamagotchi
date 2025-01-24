@@ -64,10 +64,12 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.constraintlayout.compose)
     implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.datastore.core.android)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.ui.test.junit4)
     debugImplementation(libs.ui.tooling)
     debugImplementation(libs.ui.test.manifest)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.androidx.compose.navigation)
+    implementation(libs.androidx.datastore.preferences)
 }

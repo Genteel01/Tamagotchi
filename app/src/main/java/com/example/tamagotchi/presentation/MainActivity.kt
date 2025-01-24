@@ -6,6 +6,7 @@
 
 package com.example.tamagotchi.presentation
 
+import android.content.Context
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -26,6 +27,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
 import androidx.wear.compose.material.MaterialTheme
@@ -38,6 +40,7 @@ import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.drivers.NoughtsAndCrossesController
 import com.example.tamagotchi.data.Pet
+import com.example.tamagotchi.data.Pet.Companion.FOOD_KEY
 import com.example.tamagotchi.data.Status
 import com.example.tamagotchi.drivers.ConnectFourController
 import com.example.tamagotchi.drivers.GameEngine
@@ -51,6 +54,8 @@ class MainActivity : ComponentActivity() {
 
     private var gameEngine = GameEngine(scope = lifecycleScope)
     private lateinit var navController: NavHostController
+
+    private val Context.dataStore by preferencesDataStore(name = "data")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -67,6 +72,16 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+    }
+
+    override fun onPause() {
+        super.onPause()
+        gameEngine.saveData(dataStore)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        gameEngine.loadData(dataStore)
     }
 
 

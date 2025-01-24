@@ -1,5 +1,8 @@
 package com.example.tamagotchi.drivers
 
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.data.Needs
@@ -9,10 +12,12 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import java.time.Instant
 import java.time.LocalTime
 
 class GameEngine(
@@ -62,20 +67,14 @@ class GameEngine(
     init {
         scope.launch {
             while(true) {
-                delay(1000)
+                delay(GameState.TICK_LENGTH)
                 mutex.withLock {
                     val currentTime = LocalTime.now()
                     val isNight = currentTime.isAfter(Pet.SLEEP_START_TIME) || currentTime.isBefore(Pet.SLEEP_END_TIME)
-                    var foodChange = Pet.FOOD_CHANGE_PER_TICK
-                    if(isNight) {
-                        foodChange *= Pet.SLEEP_FOOD_DIFFERENCE
-                    }
+                    val foodChange = Pet.FOOD_CHANGE_PER_TICK
                     var needsFood = false
 
-                    var happinessChange = Pet.HAPPINESS_CHANGE_PER_TICK
-                    if(isNight) {
-                        happinessChange *= Pet.SLEEP_HAPPINESS_DIFFERENCE
-                    }
+                    val happinessChange = Pet.HAPPINESS_CHANGE_PER_TICK
 
                     var needsHappiness = false
 
@@ -220,4 +219,36 @@ class GameEngine(
         }
     }
 
+    fun saveData(dataStore: DataStore<Preferences>) {
+        scope.launch {
+            val pet = mutablePet.value
+            dataStore.edit { data ->
+                data[Pet.FOOD_KEY] = pet.food
+                data[Pet.HAPPINESS_KEY] = pet.happiness
+                data[Pet.TIMESTAMP_KEY] = Instant.now().toEpochMilli()
+            }
+        }
+    }
+
+    fun loadData(dataStore: DataStore<Preferences>) {
+        scope.launch {
+            var newFood = Pet.MAX_STATS
+            var newHappiness = Pet.MAX_STATS
+            var saveTime = Instant.now().toEpochMilli()
+            dataStore.data.take(1).collect { data ->
+                newFood = data[Pet.FOOD_KEY] ?: Pet.MAX_STATS
+                newHappiness = data[Pet.HAPPINESS_KEY] ?: Pet.MAX_STATS
+                saveTime = data[Pet.TIMESTAMP_KEY] ?: saveTime
+            }
+            val currentTime = Instant.now().toEpochMilli()
+            val timeDifference = currentTime - saveTime
+            val ticks = timeDifference / GameState.TICK_LENGTH
+
+            newFood = getNewStat(newFood, Pet.FOOD_CHANGE_PER_TICK * ticks)
+            newHappiness = getNewStat(newHappiness, Pet.HAPPINESS_CHANGE_PER_TICK * ticks)
+            mutablePet.update {
+                it.copy(newFood = newFood, newHappiness = newHappiness)
+            }
+        }
+    }
 }

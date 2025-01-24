@@ -1,5 +1,7 @@
 package com.example.tamagotchi.data
 
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import java.time.LocalTime
 
 class Pet() {
@@ -12,10 +14,14 @@ class Pet() {
         const val MAX_STATS : Float = 10F
         const val FOOD_THRESHOLD : Float = MAX_STATS * 0.25f
         const val FOOD_CHANGE_PER_TICK = -0.5f
-        const val SLEEP_FOOD_DIFFERENCE = 0.5f
+        //const val SLEEP_FOOD_DIFFERENCE = 0.5f
         const val HAPPINESS_THRESHOLD : Float = MAX_STATS * 0.25f
         const val HAPPINESS_CHANGE_PER_TICK = -0.25f
-        const val SLEEP_HAPPINESS_DIFFERENCE = 0.1f
+        //const val SLEEP_HAPPINESS_DIFFERENCE = 0.1f
+
+        val FOOD_KEY = floatPreferencesKey("food_stat")
+        val HAPPINESS_KEY = floatPreferencesKey("happiness_stat")
+        val TIMESTAMP_KEY = longPreferencesKey("stat_timestamp")
 
         val SLEEP_START_TIME: LocalTime = LocalTime.of(21, 0)
         val SLEEP_END_TIME: LocalTime = LocalTime.of(6, 0)
