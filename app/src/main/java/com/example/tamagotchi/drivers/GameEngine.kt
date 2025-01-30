@@ -19,6 +19,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.Instant
 import java.time.LocalTime
+import kotlin.math.max
 
 class GameEngine(
     val scope: CoroutineScope
@@ -239,6 +240,9 @@ class GameEngine(
         if(happiness >  Pet.HAPPINESS_THRESHOLD) {
             ticksTilBored = (happiness - Pet.HAPPINESS_THRESHOLD) / Pet.HAPPINESS_CHANGE_PER_TICK
         }
+
+        ticksTilHungry = max(ticksTilHungry, 1f)
+        ticksTilBored = max(ticksTilBored, 1f)
         return Pair((ticksTilHungry * GameState.TICK_LENGTH).toLong(), (ticksTilBored * GameState.TICK_LENGTH).toLong())
     }
 
@@ -254,7 +258,7 @@ class GameEngine(
             }
             val currentTime = Instant.now().toEpochMilli()
             val timeDifference = currentTime - saveTime
-            val ticks = timeDifference / GameState.TICK_LENGTH
+            val ticks = timeDifference.toFloat() / GameState.TICK_LENGTH
 
             newFood = getNewStat(newFood, Pet.FOOD_CHANGE_PER_TICK * ticks)
             newHappiness = getNewStat(newHappiness, Pet.HAPPINESS_CHANGE_PER_TICK * ticks)
