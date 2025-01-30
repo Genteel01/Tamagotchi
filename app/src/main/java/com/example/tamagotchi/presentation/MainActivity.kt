@@ -6,7 +6,12 @@
 
 package com.example.tamagotchi.presentation
 
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -27,6 +32,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationCompat
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavHostController
@@ -36,18 +43,23 @@ import androidx.wear.compose.material.Text
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
 import androidx.wear.compose.navigation.composable
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
+import androidx.work.WorkRequest
+import androidx.work.workDataOf
 import com.example.tamagotchi.R
 import com.example.tamagotchi.data.GameState
 import com.example.tamagotchi.drivers.NoughtsAndCrossesController
 import com.example.tamagotchi.data.Pet
-import com.example.tamagotchi.data.Pet.Companion.FOOD_KEY
 import com.example.tamagotchi.data.Status
 import com.example.tamagotchi.drivers.ConnectFourController
 import com.example.tamagotchi.drivers.GameEngine
+import com.example.tamagotchi.drivers.NotificationSender
 import com.example.tamagotchi.drivers.RockPaperScissorsController
 import com.example.tamagotchi.presentation.theme.TamagotchiTheme
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonBorder
 import com.example.tamagotchi.presentation.theme.myOutlinedButtonColours
+import java.util.concurrent.TimeUnit
 
 
 class MainActivity : ComponentActivity() {
@@ -57,6 +69,10 @@ class MainActivity : ComponentActivity() {
 
     private val Context.dataStore by preferencesDataStore(name = "data")
     override fun onCreate(savedInstanceState: Bundle?) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 0)
+        }
+        createNotificationChannels()
         super.onCreate(savedInstanceState)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setTheme(android.R.style.Theme_DeviceDefault)
@@ -74,14 +90,60 @@ class MainActivity : ComponentActivity() {
 
     }
 
+    private fun createNotificationChannels() {
+        val notificationManager: NotificationManager =
+            getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        val channelName = getString(R.string.notification_channel_title)
+        val channelDescriptionText = getString(R.string.notification_channel_text)
+        val channelImportance = NotificationManager.IMPORTANCE_DEFAULT
+        val channel = NotificationChannel(NotificationSender.NOTIFICATION_CHANNEL_ID, channelName, channelImportance).apply {
+            description = channelDescriptionText
+        }
+
+        notificationManager.createNotificationChannel(channel)
+    }
+
     override fun onPause() {
         super.onPause()
-        gameEngine.saveData(dataStore)
+        val notificationDelays = gameEngine.saveData(dataStore)
+
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+        ) {
+            val notificationId = 0
+
+            val foodNotificationWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<NotificationSender>()
+                .setInitialDelay(notificationDelays.first, TimeUnit.MILLISECONDS)
+                .setInputData(inputData = workDataOf(
+                    Pair(NotificationSender.NOTIFICATION_ID_KEY, notificationId),
+                    Pair(NotificationSender.NOTIFICATION_TITLE_KEY, getString(R.string.food_notification_title)),
+                    Pair(NotificationSender.NOTIFICATION_TEXT_KEY, getString(R.string.food_notification_text)),
+                    Pair(NotificationSender.NOTIFICATION_PRIORITY_KEY, NotificationCompat.PRIORITY_DEFAULT),
+                    Pair(NotificationSender.NOTIFICATION_ICON_KEY, R.drawable.food_icon_25),
+                ))
+                .build()
+
+            val happinessNotificationWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<NotificationSender>()
+                .setInitialDelay(notificationDelays.first, TimeUnit.MILLISECONDS)
+                .setInputData(inputData = workDataOf(
+                    Pair(NotificationSender.NOTIFICATION_ID_KEY, notificationId),
+                    Pair(NotificationSender.NOTIFICATION_TITLE_KEY, getString(R.string.happiness_notification_title)),
+                    Pair(NotificationSender.NOTIFICATION_TEXT_KEY, getString(R.string.happiness_notification_title)),
+                    Pair(NotificationSender.NOTIFICATION_PRIORITY_KEY, NotificationCompat.PRIORITY_DEFAULT),
+                    Pair(NotificationSender.NOTIFICATION_ICON_KEY, R.drawable.sad_face),
+                ))
+                .build()
+
+            WorkManager.getInstance(this).enqueue(listOf(foodNotificationWorkRequest, happinessNotificationWorkRequest))
+        }
+
     }
 
     override fun onResume() {
         super.onResume()
         gameEngine.loadData(dataStore)
+        WorkManager.getInstance(this).cancelAllWork()
     }
 
 

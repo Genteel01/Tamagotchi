@@ -219,7 +219,7 @@ class GameEngine(
         }
     }
 
-    fun saveData(dataStore: DataStore<Preferences>) {
+    fun saveData(dataStore: DataStore<Preferences>) : Pair<Long, Long> {
         scope.launch {
             val pet = mutablePet.value
             dataStore.edit { data ->
@@ -228,6 +228,18 @@ class GameEngine(
                 data[Pet.TIMESTAMP_KEY] = Instant.now().toEpochMilli()
             }
         }
+        val food = mutablePet.value.food
+        val happiness = mutablePet.value.happiness
+        var ticksTilHungry = 1f
+        if(food >  Pet.FOOD_THRESHOLD) {
+            ticksTilHungry = (food - Pet.FOOD_THRESHOLD) / Pet.FOOD_CHANGE_PER_TICK
+        }
+
+        var ticksTilBored = 1f
+        if(happiness >  Pet.HAPPINESS_THRESHOLD) {
+            ticksTilBored = (happiness - Pet.HAPPINESS_THRESHOLD) / Pet.HAPPINESS_CHANGE_PER_TICK
+        }
+        return Pair((ticksTilHungry * GameState.TICK_LENGTH).toLong(), (ticksTilBored * GameState.TICK_LENGTH).toLong())
     }
 
     fun loadData(dataStore: DataStore<Preferences>) {

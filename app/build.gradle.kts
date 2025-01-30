@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.tamagotchi"
-    compileSdk = 34
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.tamagotchi"
@@ -65,6 +65,7 @@ dependencies {
     implementation(libs.constraintlayout.compose)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.datastore.core.android)
+    implementation(libs.androidx.work.runtime.ktx)
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.ui.test.junit4)
     debugImplementation(libs.ui.tooling)

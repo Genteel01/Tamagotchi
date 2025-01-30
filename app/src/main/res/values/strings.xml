@@ -12,4 +12,10 @@
     <string name="noughts_and_crosses_name">Noughts &amp; Crosses</string>
     <string name="rock_paper_scissors_name">Rock Paper Scissors</string>
     <string name="connect_four_name">Connect Four</string>
+    <string name="food_notification_title">Hungry Pet</string>
+    <string name="food_notification_text">Your pet is hungry. Come feed it!</string>
+    <string name="happiness_notification_title">Bored Pet</string>
+    <string name="happiness_notification_text">Your pet is bored. Come play with it!</string>
+    <string name="notification_channel_title">Pet Status</string>
+    <string name="notification_channel_text">Notifies about Pet status</string>
 </resources>
