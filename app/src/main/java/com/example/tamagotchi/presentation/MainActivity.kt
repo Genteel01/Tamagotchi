@@ -106,6 +106,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
+        gameEngine.stopLoop()
         val notificationDelays = gameEngine.saveData(dataStore)
 
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
@@ -143,6 +144,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         gameEngine.loadData(dataStore)
+        gameEngine.startLoop()
         WorkManager.getInstance(this).cancelAllWork()
     }
 

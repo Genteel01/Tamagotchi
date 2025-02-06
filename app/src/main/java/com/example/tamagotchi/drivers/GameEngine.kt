@@ -65,8 +65,12 @@ class GameEngine(
         }
     }
 
-    init {
-        scope.launch {
+    fun stopLoop() {
+        loop?.cancel()
+    }
+
+    fun startLoop() {
+        loop = scope.launch {
             while(true) {
                 delay(GameState.TICK_LENGTH)
                 mutex.withLock {
@@ -121,6 +125,7 @@ class GameEngine(
             }
         }
     }
+
     private fun getNewStat(currentStat: Float, changeBy: Float): Float {
         var newStat = currentStat + changeBy
         if(newStat < 0F) {
