@@ -9,6 +9,7 @@ import com.example.tamagotchi.data.Needs
 import com.example.tamagotchi.data.Pet
 import com.example.tamagotchi.data.Status
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +39,7 @@ class GameEngine(
 
     private var currentNeeds: MutableList<Needs> = mutableListOf()
 
+    private var loop : Job? = null
     private fun addNeed(need: Needs) {
         if(!currentNeeds.contains(need)) {
             currentNeeds.add(need)
@@ -172,22 +174,22 @@ class GameEngine(
             }
             delay(500)
             mutex.withLock {
-                changeFood(1f)
+                changeFood(1.5f)
                 changeFoodIcon(R.drawable.food_icon_75)
             }
             delay(500)
             mutex.withLock {
-                changeFood(1f)
+                changeFood(1.5f)
                 changeFoodIcon(R.drawable.food_icon_50)
             }
             delay(500)
             mutex.withLock {
-                changeFood(1f)
+                changeFood(1.5f)
                 changeFoodIcon(R.drawable.food_icon_25)
             }
             delay(500)
             mutex.withLock {
-                needsFood = changeFood(1f)
+                needsFood = changeFood(1.5f)
                 changeFoodIcon(R.drawable.food_icon_0)
             }
             delay(500)
