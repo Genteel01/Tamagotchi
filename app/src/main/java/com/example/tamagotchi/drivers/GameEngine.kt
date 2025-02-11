@@ -75,55 +75,7 @@ class GameEngine(
         loop = scope.launch {
             while(true) {
                 delay(GameState.TICK_LENGTH)
-                mutex.withLock {
-                    val currentTime = LocalTime.now()
-                    val isNight = currentTime.isAfter(Pet.SLEEP_START_TIME) || currentTime.isBefore(Pet.SLEEP_END_TIME)
-                    val foodChange = Pet.FOOD_CHANGE_PER_TICK
-                    var needsFood = false
-
-                    val happinessChange = Pet.HAPPINESS_CHANGE_PER_TICK
-
-                    var needsHappiness = false
-
-                    mutablePet.update {
-                        val newFood = getNewStat(it.food, foodChange)
-                        if(newFood <= Pet.FOOD_THRESHOLD) {
-                            needsFood = true
-                        }
-
-                        val newHappiness = getNewStat(it.happiness, happinessChange)
-                        if(newHappiness <= Pet.HAPPINESS_THRESHOLD) {
-                            needsHappiness = true
-                        }
-
-                        val newStatus = if(isNight && it.status == Status.IDLE) {
-                            Status.SLEEPING
-                        } else if(!isNight && it.status == Status.SLEEPING) {
-                            Status.IDLE
-                        }
-                        else {
-                            it.status
-                        }
-                        it.copy(
-                            newFood = newFood,
-                            newHappiness = newHappiness,
-                            newStatus = newStatus
-                        )
-                    }
-
-                    if(needsFood) {
-                        addNeed(Needs.FOOD)
-                    }
-                    else {
-                        removeNeed(Needs.FOOD)
-                    }
-                    if(needsHappiness) {
-                        addNeed(Needs.HAPPINESS)
-                    }
-                    else {
-                        removeNeed(Needs.HAPPINESS)
-                    }
-                }
+                handleTick(1f)
             }
         }
     }
@@ -263,14 +215,68 @@ class GameEngine(
                 newHappiness = data[Pet.HAPPINESS_KEY] ?: Pet.MAX_STATS
                 saveTime = data[Pet.TIMESTAMP_KEY] ?: saveTime
             }
+
+            mutex.withLock {
+                mutablePet.update {
+                    it.copy(newFood = newFood, newHappiness = newHappiness)
+                }
+            }
             val currentTime = Instant.now().toEpochMilli()
             val timeDifference = currentTime - saveTime
             val ticks = timeDifference.toFloat() / GameState.TICK_LENGTH
 
-            newFood = getNewStat(newFood, Pet.FOOD_CHANGE_PER_TICK * ticks)
-            newHappiness = getNewStat(newHappiness, Pet.HAPPINESS_CHANGE_PER_TICK * ticks)
+            handleTick(ticks)
+        }
+    }
+
+    private suspend fun handleTick(ticks: Float) {
+        mutex.withLock {
+            val currentTime = LocalTime.now()
+            val isNight = currentTime.isAfter(Pet.SLEEP_START_TIME) || currentTime.isBefore(Pet.SLEEP_END_TIME)
+            val foodChange = Pet.FOOD_CHANGE_PER_TICK * ticks
+            var needsFood = false
+
+            val happinessChange = Pet.HAPPINESS_CHANGE_PER_TICK * ticks
+
+            var needsHappiness = false
+
             mutablePet.update {
-                it.copy(newFood = newFood, newHappiness = newHappiness)
+                val newFood = getNewStat(it.food, foodChange)
+                if(newFood <= Pet.FOOD_THRESHOLD) {
+                    needsFood = true
+                }
+
+                val newHappiness = getNewStat(it.happiness, happinessChange)
+                if(newHappiness <= Pet.HAPPINESS_THRESHOLD) {
+                    needsHappiness = true
+                }
+
+                val newStatus = if(isNight && it.status == Status.IDLE) {
+                    Status.SLEEPING
+                } else if(!isNight && it.status == Status.SLEEPING) {
+                    Status.IDLE
+                }
+                else {
+                    it.status
+                }
+                it.copy(
+                    newFood = newFood,
+                    newHappiness = newHappiness,
+                    newStatus = newStatus
+                )
+            }
+
+            if(needsFood) {
+                addNeed(Needs.FOOD)
+            }
+            else {
+                removeNeed(Needs.FOOD)
+            }
+            if(needsHappiness) {
+                addNeed(Needs.HAPPINESS)
+            }
+            else {
+                removeNeed(Needs.HAPPINESS)
             }
         }
     }
