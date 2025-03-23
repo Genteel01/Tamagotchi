@@ -28,7 +28,7 @@ class GameState() {
         const val DRAW_HAPPINESS_FACTOR = 0.75f
         const val PET_LOSS_HAPPINESS_FACTOR = 0.5f
 
-        const val TICK_LENGTH : Long = 2000
+        const val TICK_LENGTH : Long = 60*60*1000 //1 hour
     }
 }
 
