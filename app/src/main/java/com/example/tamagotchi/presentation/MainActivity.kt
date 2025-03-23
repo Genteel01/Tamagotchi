@@ -126,7 +126,7 @@ class MainActivity : ComponentActivity() {
                 .build()
 
             val happinessNotificationWorkRequest: WorkRequest = OneTimeWorkRequestBuilder<NotificationSender>()
-                .setInitialDelay(notificationDelays.first, TimeUnit.MILLISECONDS)
+                .setInitialDelay(notificationDelays.second, TimeUnit.MILLISECONDS)
                 .setInputData(inputData = workDataOf(
                     Pair(NotificationSender.NOTIFICATION_ID_KEY, notificationId),
                     Pair(NotificationSender.NOTIFICATION_TITLE_KEY, getString(R.string.happiness_notification_title)),
