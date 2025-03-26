@@ -200,8 +200,8 @@ class GameEngine(
             ticksTilBored = (happiness - Pet.HAPPINESS_THRESHOLD) / Pet.HAPPINESS_CHANGE_PER_TICK
         }
 
-        ticksTilHungry = max(ticksTilHungry, 1f)
-        ticksTilBored = max(ticksTilBored, 1f)
+        ticksTilHungry = max(abs(ticksTilHungry), 1f)
+        ticksTilBored = max(abs(ticksTilBored), 1f)
         return Pair((ticksTilHungry * GameState.TICK_LENGTH).toLong(), (ticksTilBored * GameState.TICK_LENGTH).toLong())
     }
 
