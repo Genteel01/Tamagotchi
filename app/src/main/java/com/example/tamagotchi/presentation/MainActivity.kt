@@ -144,7 +144,7 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         gameEngine.loadData(dataStore)
-        gameEngine.startLoop()
+        //gameEngine.startLoop()
         WorkManager.getInstance(this).cancelAllWork()
     }
 
